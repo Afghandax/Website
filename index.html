@@ -3,2513 +3,568 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Afghandax | Political Content Creator</title>
+    <title>Afghandax | Independent Media & AI Storytelling</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         :root {
-            --bg-primary: #050505;
-            --bg-secondary: #0a0a0f;
-            --bg-card: #12121a;
-            --bg-glass: rgba(10, 10, 20, 0.85);
-            --text-primary: #ffffff;
-            --text-secondary: #8892b0;
-            --accent: #e53935;
-            --accent-neon: #ff1744;
-            --gold: #ffd700;
-            --gold-dim: #b8860b;
-            --afghan-red: #000000;
-            --afghan-green: #007A33;
-            --cyan-neon: #00e5ff;
-            --border: rgba(255, 255, 255, 0.06);
-            --border-neon: rgba(0, 229, 255, 0.3);
+            --bg-dark: #050505;
+            --bg-card: #141414;
+            --accent-red: #a81c1c;
+            --accent-red-light: #d42b2b;
+            --accent-yellow: #FFD700;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --font-main: 'Inter', sans-serif;
         }
 
-        body {
-            font-family: 'Rajdhani', 'Segoe UI', sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: var(--font-main); 
+            background-color: var(--bg-dark); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+            overflow-x: hidden; 
         }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        h1, h2, h3, h4 { font-family: var(--font-main); font-weight: 700; line-height: 1.2; }
 
-        .container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 0 25px;
-        }
+        .section-title { font-size: 3rem; margin-bottom: 1rem; transition: opacity 0.3s ease; font-weight: 800; }
+        .section-subtitle { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-red-light); margin-bottom: 0.5rem; font-weight: 600; }
 
-        /* ==================== NAVIGATION ==================== */
-        .nav-wrapper {
+        /* GLOBAL BACKGROUND VIDEO */
+        .site-bg-video {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 10000;
-            padding: 20px 0;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.2;
+            pointer-events: none;
         }
 
-        .nav-wrapper.scrolled {
-            padding: 12px 0;
-            background: rgba(5, 5, 10, 0.95);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-bottom: 1px solid var(--border-neon);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 1px 0 var(--border-neon);
+        /* NAVIGATION */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 1.5rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: transparent; z-index: 1000;
         }
+        .logo-container { display: flex; align-items: center; gap: 1rem; }
+        .logo { width: 50px; height: 50px; object-fit: contain; }
+        .logo-text { font-family: var(--font-main); font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { font-size: 0.9rem; color: var(--text-main); font-weight: 600; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+        .nav-links a:hover { color: var(--accent-yellow); }
 
-        .nav-wrapper::after {
-            content: '';
-            position: absolute;
-            bottom: -1px;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--cyan-neon), var(--accent-neon), var(--gold), transparent);
-            opacity: 0;
-            transition: opacity 0.4s;
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding: 0 5%; padding-top: 100px; position: relative;
+            background: url('bild.png') center/cover no-repeat;
+            z-index: 1;
         }
-
-        .nav-wrapper.scrolled::after {
-            opacity: 1;
-            animation: scanLine 3s linear infinite;
+        .hero-content { flex: 1; z-index: 2; max-width: 700px; }
+        .hero-name { font-size: 6rem; margin-bottom: 0.5rem; letter-spacing: 2px; text-shadow: 0 4px 20px rgba(0,0,0,0.8); font-weight: 800; }
+        
+        .hero-animated-text { 
+            font-family: var(--font-main); font-size: 3.5rem; font-weight: 800; 
+            color: var(--accent-yellow); margin-bottom: 1.5rem; min-height: 4.5rem; 
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8); 
         }
+        
+        .hero-tagline { font-size: 1.1rem; color: #ddd; max-width: 500px; margin-bottom: 2rem; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+        
+        .btn { padding: 14px 32px; border-radius: 4px; font-weight: 700; font-size: 0.95rem; cursor: pointer; border: none; transition: 0.3s; display: inline-block; font-family: var(--font-main); }
+        .btn-primary { background-color: var(--accent-yellow); color: #000; }
+        .btn-primary:hover { background-color: #fff; transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.4); color: white; }
+        .btn-outline:hover { border-color: var(--accent-yellow); color: var(--accent-yellow); }
 
-        @keyframes scanLine {
-            0%, 100% { background-position: -100% center; }
-            50% { background-position: 200% center; }
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: relative;
-        }
-
-        /* Logo with image */
-        .logo-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            position: relative;
-            z-index: 10;
-            text-decoration: none;
-            flex-shrink: 0;
-        }
-
-        .logo-icon {
-            width: 56px;
-            height: 56px;
-            border-radius: 4px;
-            border: 2px solid var(--cyan-neon);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0, 229, 255, 0.05);
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
-            animation: borderPulse 2s ease-in-out infinite;
-            position: relative;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
-
-        .logo-icon::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.3), transparent);
-            animation: logoShine 3s ease-in-out infinite;
-        }
-
-        @keyframes logoShine {
-            0%, 100% { left: -100%; }
-            50% { left: 100%; }
-        }
-
-        @keyframes borderPulse {
-            0%, 100% { box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); }
-            50% { box-shadow: 0 0 25px rgba(0, 229, 255, 0.5), 0 0 50px rgba(0, 229, 255, 0.1); }
-        }
-
-        .logo-icon img {
-            width: 48px;
-            height: 48px;
-            object-fit: contain;
+        /* SECTIONS */
+        section { 
+            padding: 6rem 5%; 
+            background: transparent; 
             position: relative;
             z-index: 1;
         }
 
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
+        /* CAROUSEL STYLES */
+        .carousel-wrapper { position: relative; overflow: hidden; margin-top: 3rem; }
+        .carousel-track { display: flex; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); }
+        
+        .carousel-slide { 
+            min-width: 100%; flex-shrink: 0; 
+            display: flex; gap: 2rem; justify-content: center; 
+            padding: 0 2rem; box-sizing: border-box; flex-wrap: wrap;
         }
-
-        .glitch-name {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.8em;
-            font-weight: 900;
-            letter-spacing: 3px;
-            color: var(--text-primary);
-            position: relative;
-            display: inline-block;
-            line-height: 1;
-            white-space: nowrap;
+        
+        .card {
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 8px; overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s; border: 1px solid rgba(255,255,255,0.05);
+            flex: 1; min-width: 280px; max-width: 320px;
         }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(255, 215, 0, 0.15); }
+        .card-img { width: 100%; height: 220px; object-fit: cover; }
+        .card-img.vertical { height: 350px; object-fit: cover; } 
+        .card-body { padding: 1.5rem; }
+        .card-title { font-size: 1.2rem; margin-bottom: 0.5rem; font-weight: 700; }
+        .card-link { color: var(--accent-red-light); font-size: 0.85rem; font-weight: 600; display: inline-block; margin-top: 10px; }
 
-        .glitch-name::before,
-        .glitch-name::after {
-            content: attr(data-text);
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+        .carousel-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(168, 28, 28, 0.9); color: white; border: none;
+            width: 50px; height: 50px; border-radius: 50%; font-size: 1.5rem;
+            cursor: pointer; z-index: 10; transition: 0.3s;
+            display: flex; align-items: center; justify-content: center;
         }
+        .carousel-btn:hover { background: var(--accent-yellow); color: #000; }
+        .carousel-btn.prev { left: 10px; }
+        .carousel-btn.next { right: 10px; }
+        
+        .carousel-dots { display: flex; justify-content: center; gap: 10px; margin-top: 2rem; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: 0.3s; }
+        .dot.active { background: var(--accent-yellow); transform: scale(1.3); }
 
-        .glitch-name::before {
-            left: 2px;
-            text-shadow: -2px 0 var(--accent-neon);
-            clip: rect(44px, 450px, 56px, 0);
-            animation: glitch-anim 5s infinite linear alternate-reverse;
-        }
+        /* COUNTER SECTION */
+        .counter-section { text-align: center; padding: 8rem 5%; background: rgba(5, 5, 5, 0.9); }
+        .counter-number { font-family: var(--font-main); font-size: 6rem; color: var(--text-main); line-height: 1; margin-bottom: 1rem; font-weight: 800; }
+        .counter-label { font-size: 1.2rem; color: var(--accent-yellow); font-weight: 600; }
 
-        .glitch-name::after {
-            left: -2px;
-            text-shadow: -2px 0 var(--cyan-neon), 2px 2px var(--accent-neon);
-            animation: glitch-anim2 5s infinite linear alternate-reverse;
-        }
-
-        @keyframes glitch-anim {
-            0% { clip: rect(30px, 9999px, 10px, 0); transform: skew(0.85deg); }
-            5% { clip: rect(70px, 9999px, 90px, 0); transform: skew(-0.5deg); }
-            10% { clip: rect(15px, 9999px, 45px, 0); transform: skew(0.2deg); }
-            15% { clip: rect(80px, 9999px, 20px, 0); transform: skew(0); }
-            20% { clip: rect(10px, 9999px, 50px, 0); transform: skew(0.5deg); }
-            25% { clip: rect(60px, 9999px, 30px, 0); transform: skew(-0.8deg); }
-            30% { clip: rect(25px, 9999px, 80px, 0); transform: skew(0.3deg); }
-            35% { clip: rect(45px, 9999px, 5px, 0); transform: skew(0); }
-            40% { clip: rect(90px, 9999px, 60px, 0); transform: skew(-0.6deg); }
-            45% { clip: rect(5px, 9999px, 35px, 0); transform: skew(0.4deg); }
-            50% { clip: rect(40px, 9999px, 15px, 0); transform: skew(-0.3deg); }
-            55% { clip: rect(55px, 9999px, 75px, 0); transform: skew(0.6deg); }
-            60% { clip: rect(15px, 9999px, 50px, 0); transform: skew(-0.2deg); }
-            65% { clip: rect(70px, 9999px, 10px, 0); transform: skew(0); }
-            70% { clip: rect(30px, 9999px, 60px, 0); transform: skew(0.7deg); }
-            75% { clip: rect(85px, 9999px, 25px, 0); transform: skew(-0.4deg); }
-            80% { clip: rect(10px, 9999px, 40px, 0); transform: skew(0.1deg); }
-            85% { clip: rect(60px, 9999px, 80px, 0); transform: skew(-0.5deg); }
-            90% { clip: rect(40px, 9999px, 15px, 0); transform: skew(0.3deg); }
-            95% { clip: rect(75px, 9999px, 50px, 0); transform: skew(-0.1deg); }
-            100% { clip: rect(20px, 9999px, 70px, 0); transform: skew(0.4deg); }
-        }
-
-        @keyframes glitch-anim2 {
-            0% { clip: rect(15px, 9999px, 70px, 0); transform: skew(-0.5deg); }
-            5% { clip: rect(80px, 9999px, 10px, 0); transform: skew(0.3deg); }
-            10% { clip: rect(25px, 9999px, 55px, 0); transform: skew(0); }
-            15% { clip: rect(60px, 9999px, 30px, 0); transform: skew(0.8deg); }
-            20% { clip: rect(5px, 9999px, 80px, 0); transform: skew(-0.6deg); }
-            25% { clip: rect(45px, 9999px, 15px, 0); transform: skew(0); }
-            30% { clip: rect(70px, 9999px, 40px, 0); transform: skew(-0.2deg); }
-            35% { clip: rect(10px, 9999px, 60px, 0); transform: skew(0.4deg); }
-            40% { clip: rect(50px, 9999px, 25px, 0); transform: skew(-0.7deg); }
-            45% { clip: rect(90px, 9999px, 5px, 0); transform: skew(0); }
-            50% { clip: rect(15px, 9999px, 45px, 0); transform: skew(0.5deg); }
-            55% { clip: rect(35px, 9999px, 80px, 0); transform: skew(-0.3deg); }
-            60% { clip: rect(65px, 9999px, 10px, 0); transform: skew(0); }
-            65% { clip: rect(20px, 9999px, 55px, 0); transform: skew(-0.8deg); }
-            70% { clip: rect(75px, 9999px, 30px, 0); transform: skew(0.2deg); }
-            75% { clip: rect(40px, 9999px, 70px, 0); transform: skew(-0.1deg); }
-            80% { clip: rect(55px, 9999px, 15px, 0); transform: skew(0.6deg); }
-            85% { clip: rect(10px, 9999px, 50px, 0); transform: skew(-0.4deg); }
-            90% { clip: rect(30px, 9999px, 85px, 0); transform: skew(0); }
-            95% { clip: rect(50px, 9999px, 20px, 0); transform: skew(-0.3deg); }
-            100% { clip: rect(70px, 9999px, 40px, 0); transform: skew(0.5deg); }
-        }
-
-        .logo-subtitle {
-            font-size: 0.7em;
-            color: var(--text-secondary);
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            margin-top: 2px;
-            font-weight: 300;
-            white-space: nowrap;
-        }
-
-        /* Navigation Links - Horizontal Scroll on Medium Screens */
-        .nav-links {
-            display: flex;
-            gap: 4px;
-            list-style: none;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.02);
-            padding: 6px 8px;
-            border-radius: 4px;
-            border: 1px solid var(--border);
-            backdrop-filter: blur(10px);
-            overflow-x: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            max-width: 600px;
-        }
-
-        .nav-links::-webkit-scrollbar {
-            display: none;
-        }
-
-        .nav-links li {
-            position: relative;
-            flex-shrink: 0;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            padding: 8px 12px;
-            border-radius: 2px;
-            transition: all 0.3s;
-            font-weight: 500;
-            font-size: 0.85em;
-            letter-spacing: 0.5px;
-            position: relative;
-            clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
-            white-space: nowrap;
-        }
-
-        .nav-links a::before {
-            content: '';
-            position: absolute;
-            bottom: 5px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 2px;
-            background: var(--cyan-neon);
-            transition: width 0.3s;
-            border-radius: 1px;
-            box-shadow: 0 0 10px var(--cyan-neon);
-        }
-
-        .nav-links a:hover {
-            color: var(--text-primary);
-            background: rgba(0, 229, 255, 0.05);
-        }
-
-        .nav-links a:hover::before {
-            width: 30%;
-        }
-
-        .nav-support {
-            background: linear-gradient(135deg, var(--accent-neon), #ff6b6b) !important;
-            color: white !important;
-            font-weight: 700 !important;
-            padding: 8px 16px !important;
-            border-radius: 2px !important;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(229, 57, 53, 0.4);
-            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%) !important;
-        }
-
-        .nav-support::before {
-            display: none !important;
-        }
-
-        .nav-support::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            animation: btnShine 2s infinite;
-        }
-
-        @keyframes btnShine {
-            0% { left: -100%; }
-            50%, 100% { left: 100%; }
-        }
-
-        /* Language Switcher */
-        .lang-switch {
-            display: flex;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.02);
-            padding: 6px;
-            border-radius: 4px;
-            border: 1px solid var(--border);
-            flex-shrink: 0;
-        }
-
-        .lang-btn {
-            background: transparent;
-            border: 1px solid transparent;
-            color: var(--text-secondary);
-            padding: 8px 16px;
-            cursor: pointer;
-            border-radius: 2px;
-            transition: all 0.3s;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.75em;
-            font-weight: 700;
-            letter-spacing: 1px;
-            clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
-            flex-shrink: 0;
-        }
-
-        .lang-btn.active {
-            background: rgba(0, 229, 255, 0.15);
-            color: var(--cyan-neon);
-            border-color: rgba(0, 229, 255, 0.3);
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.1);
-        }
-
-        .lang-btn:hover:not(.active) {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-primary);
-        }
-
-        /* Mobile Menu Toggle */
-        .mobile-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            padding: 10px;
-            background: rgba(255,255,255,0.02);
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            flex-shrink: 0;
-        }
-
-        .mobile-toggle span {
-            width: 24px;
-            height: 2px;
-            background: var(--cyan-neon);
-            border-radius: 1px;
-            transition: all 0.3s;
-        }
-
-        /* ==================== HERO SECTION ==================== */
-        .hero-container {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            overflow: hidden;
-            padding-top: 0;
-        }
-
-        /* Full Screen Background Image */
-        .hero-bg-image {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+        /* SUPPORT SECTION */
+        .support-section {
+            position: relative; padding: 8rem 5%;
+            background: url('support-bg.png') center/cover no-repeat fixed;
+            text-align: center;
             z-index: 1;
-            background-size: cover;
-            background-position: right center;
-            background-repeat: no-repeat;
         }
-
-        /* Dark overlay for readability */
-        .hero-bg-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 2;
-            background: linear-gradient(90deg, 
-                rgba(5, 5, 10, 0.92) 0%, 
-                rgba(5, 5, 10, 0.7) 35%,
-                rgba(5, 5, 10, 0.3) 55%,
-                rgba(5, 5, 10, 0.5) 70%,
-                rgba(5, 5, 10, 0.7) 100%
-            );
-        }
-
-        /* Scan lines overlay */
-        .hero-scanlines {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 3;
-            pointer-events: none;
-            opacity: 0.04;
-            background: repeating-linear-gradient(
-                0deg,
-                transparent,
-                transparent 2px,
-                rgba(0, 229, 255, 0.3) 2px,
-                rgba(0, 229, 255, 0.3) 4px
-            );
-        }
-
-        /* Hero Content - Positioned Left */
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            max-width: 700px;
-            padding: 120px 50px 50px 80px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(0, 229, 255, 0.08);
-            border: 1px solid rgba(0, 229, 255, 0.2);
-            padding: 8px 20px;
-            border-radius: 2px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.75em;
-            letter-spacing: 3px;
-            color: var(--cyan-neon);
-            margin-bottom: 30px;
-            text-transform: uppercase;
-            animation: badgePulse 3s ease-in-out infinite;
-            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
-        }
-
-        .hero-badge::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--cyan-neon);
-            border-radius: 1px;
-            box-shadow: 0 0 10px var(--cyan-neon);
-            animation: dotPulse 1.5s ease-in-out infinite;
-        }
-
-        @keyframes dotPulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(0.8); }
-        }
-
-        @keyframes badgePulse {
-            0%, 100% { box-shadow: 0 0 20px rgba(0, 229, 255, 0.1); }
-            50% { box-shadow: 0 0 30px rgba(0, 229, 255, 0.2); }
-        }
-
-        .hero-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 4.5em;
-            font-weight: 900;
-            letter-spacing: 6px;
-            margin-bottom: 20px;
-            line-height: 1.1;
-            color: #ffffff;
-            text-shadow: 0 0 40px rgba(0, 0, 0, 0.8), 2px 2px 0 rgba(0, 0, 0, 0.5);
-        }
-
-        .title-glitch {
-            position: relative;
-            display: inline-block;
-        }
-
-        .title-glitch::before,
-        .title-glitch::after {
-            content: attr(data-text);
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-        .title-glitch::before {
-            left: 3px;
-            text-shadow: -3px 0 var(--accent-neon);
-            clip: rect(44px, 450px, 56px, 0);
-            animation: titleGlitch 3s infinite linear alternate-reverse;
-        }
-
-        .title-glitch::after {
-            left: -3px;
-            text-shadow: 3px 0 var(--cyan-neon), 3px 3px rgba(0, 229, 255, 0.5);
-            animation: titleGlitch2 3s infinite linear alternate-reverse;
-        }
-
-        @keyframes titleGlitch {
-            0% { clip: rect(20px, 9999px, 80px, 0); transform: skew(0.5deg); }
-            10% { clip: rect(60px, 9999px, 30px, 0); transform: skew(-0.3deg); }
-            20% { clip: rect(10px, 9999px, 50px, 0); transform: skew(0.2deg); }
-            30% { clip: rect(80px, 9999px, 20px, 0); transform: skew(0); }
-            40% { clip: rect(40px, 9999px, 60px, 0); transform: skew(-0.5deg); }
-            50% { clip: rect(30px, 9999px, 70px, 0); transform: skew(0.3deg); }
-            60% { clip: rect(70px, 9999px, 40px, 0); transform: skew(-0.2deg); }
-            70% { clip: rect(20px, 9999px, 50px, 0); transform: skew(0.4deg); }
-            80% { clip: rect(50px, 9999px, 80px, 0); transform: skew(-0.4deg); }
-            90% { clip: rect(60px, 9999px, 20px, 0); transform: skew(0.1deg); }
-            100% { clip: rect(10px, 9999px, 60px, 0); transform: skew(-0.3deg); }
-        }
-
-        @keyframes titleGlitch2 {
-            0% { clip: rect(60px, 9999px, 20px, 0); transform: skew(-0.3deg); }
-            10% { clip: rect(10px, 9999px, 60px, 0); transform: skew(0.2deg); }
-            20% { clip: rect(80px, 9999px, 30px, 0); transform: skew(-0.5deg); }
-            30% { clip: rect(30px, 9999px, 70px, 0); transform: skew(0.3deg); }
-            40% { clip: rect(50px, 9999px, 40px, 0); transform: skew(-0.1deg); }
-            50% { clip: rect(70px, 9999px, 50px, 0); transform: skew(0.4deg); }
-            60% { clip: rect(20px, 9999px, 80px, 0); transform: skew(-0.2deg); }
-            70% { clip: rect(40px, 9999px, 20px, 0); transform: skew(0.5deg); }
-            80% { clip: rect(60px, 9999px, 60px, 0); transform: skew(-0.4deg); }
-            90% { clip: rect(10px, 9999px, 40px, 0); transform: skew(0.1deg); }
-            100% { clip: rect(50px, 9999px, 70px, 0); transform: skew(-0.3deg); }
-        }
-
-        .hero-subtitle {
-            font-size: 1.3em;
-            color: rgba(255, 255, 255, 0.85);
-            max-width: 600px;
-            margin: 0 0 40px;
-            font-weight: 300;
-            letter-spacing: 1px;
-            text-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
-            line-height: 1.6;
-        }
-
-        .hero-subtitle strong {
-            color: var(--cyan-neon);
-            font-weight: 600;
-            text-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
-        }
-
-        /* Hero Action Buttons - Sci-Fi Style */
-        .hero-actions {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-bottom: 50px;
-        }
-
-        .btn-sci-fi {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 16px 35px;
-            text-decoration: none;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 700;
-            font-size: 0.85em;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            position: relative;
-            overflow: hidden;
-            clip-path: polygon(15px 0, 100% 0, calc(100% - 15px) 100%, 0 100%);
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-sci-fi-primary {
-            background: linear-gradient(135deg, var(--accent-neon), #ff6b6b);
-            color: #ffffff;
-            box-shadow: 0 8px 30px rgba(229, 57, 53, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
-        }
-
-        .btn-sci-fi-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 40px rgba(229, 57, 53, 0.6), inset 0 1px 0 rgba(255,255,255,0.3);
-            filter: brightness(1.1);
-        }
-
-        .btn-sci-fi-primary::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.5s;
-        }
-
-        .btn-sci-fi-primary:hover::before {
-            left: 100%;
-        }
-
-        .btn-sci-fi-secondary {
-            background: rgba(0, 229, 255, 0.08);
-            color: var(--cyan-neon);
-            border: 1px solid var(--cyan-neon);
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.1), inset 0 0 20px rgba(0, 229, 255, 0.05);
-        }
-
-        .btn-sci-fi-secondary:hover {
-            background: rgba(0, 229, 255, 0.15);
-            transform: translateY(-3px);
-            box-shadow: 0 0 30px rgba(0, 229, 255, 0.3), inset 0 0 30px rgba(0, 229, 255, 0.1);
-        }
-
-        .btn-sci-fi-secondary::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.1), transparent);
-            transition: left 0.5s;
-        }
-
-        .btn-sci-fi-secondary:hover::before {
-            left: 100%;
-        }
-
-        /* Social Links - Sci-Fi Style */
-        .hero-socials {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .social-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(0, 229, 255, 0.2);
-            padding: 10px 18px;
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            font-size: 0.85em;
-            font-weight: 600;
-            letter-spacing: 1px;
-            transition: all 0.3s;
-            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
-        }
-
-        .social-pill:hover {
-            border-color: var(--cyan-neon);
-            color: var(--cyan-neon);
-            background: rgba(0, 229, 255, 0.1);
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
-            transform: translateY(-2px);
-        }
-
-        /* Scroll Indicator */
-        .scroll-indicator {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            animation: scrollBounce 2s ease-in-out infinite;
-        }
-
-        .scroll-indicator span {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.65em;
-            letter-spacing: 3px;
-            color: rgba(255, 255, 255, 0.4);
-            text-transform: uppercase;
-        }
-
-        .scroll-arrow {
-            width: 20px;
-            height: 30px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-radius: 4px;
-            position: relative;
-        }
-
-        .scroll-arrow::before {
-            content: '';
-            position: absolute;
-            top: 6px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 4px;
-            height: 8px;
-            background: var(--cyan-neon);
-            border-radius: 1px;
-            animation: scrollDot 2s ease-in-out infinite;
-        }
-
-        @keyframes scrollDot {
-            0%, 100% { top: 6px; opacity: 1; }
-            50% { top: 16px; opacity: 0.3; }
-        }
-
-        @keyframes scrollBounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(10px); }
-        }
-
-        /* Floating Support Button - Sci-Fi */
-        .floating-support {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: linear-gradient(135deg, var(--gold), #ff6b6b);
-            color: #000;
-            padding: 14px 22px;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.85em;
-            font-family: 'Orbitron', sans-serif;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            z-index: 9999;
-            box-shadow: 0 5px 30px rgba(255, 215, 0, 0.4);
-            transition: all 0.3s;
-            animation: float 3s ease-in-out infinite;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
-            border: 1px solid rgba(255, 215, 0, 0.3);
-        }
-
-        .floating-support:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.6);
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-
-        /* Language Content */
-        .lang-content {
-            display: none;
-        }
-
-        .lang-content.active {
-            display: block;
-        }
-
-        /* ==================== SECTIONS STYLES ==================== */
-        .section {
-            padding: 100px 0;
-            border-bottom: 1px solid var(--border);
-            position: relative;
-        }
-
-        .section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--border-neon), transparent);
-            opacity: 0.5;
-        }
-
-        .section-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2.5em;
-            margin-bottom: 50px;
-            text-align: center;
-            letter-spacing: 3px;
-        }
-
-        .section-title span {
-            color: var(--cyan-neon);
-            text-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
-        }
-
-        .afghan-divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 50px;
-        }
-
-        .afghan-divider .line {
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--border-neon));
-        }
-
-        .afghan-divider .line:last-child {
-            background: linear-gradient(90deg, var(--border-neon), transparent);
-        }
-
-        .afghan-divider .diamond {
-            width: 12px;
-            height: 12px;
-            border: 2px solid var(--cyan-neon);
-            transform: rotate(45deg);
-            box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
-        }
-
-        /* About */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .about-text p {
-            color: var(--text-secondary);
-            margin-bottom: 25px;
-            font-size: 1.15em;
-            line-height: 1.8;
-        }
-
-        .about-text strong {
-            color: var(--cyan-neon);
-        }
-
-        .about-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-top: 40px;
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            padding: 30px 20px;
-            border-radius: 4px;
-            text-align: center;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
-        }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--cyan-neon), var(--accent-neon));
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .stat-card:hover {
-            border-color: var(--border-neon);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .stat-card:hover::before {
-            opacity: 1;
-        }
-
-        .stat-icon {
-            font-size: 2.5em;
-            margin-bottom: 15px;
-            display: block;
-        }
-
-        .stat-label {
-            color: var(--text-secondary);
-            font-size: 0.95em;
-        }
-
-        .about-image {
-            position: relative;
-        }
-
-        .about-image-wrapper {
-            position: relative;
-            border-radius: 4px;
-            overflow: hidden;
-            border: 2px solid var(--border-neon);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-        }
-
-        .about-image-wrapper img {
-            width: 100%;
-            display: block;
-        }
-
-        .about-image-wrapper::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(180deg, transparent 60%, rgba(0, 229, 255, 0.1));
-            pointer-events: none;
-        }
-
-        /* Mission */
-        .mission-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-top: 60px;
-        }
-
-        .mission-card {
-            background: var(--bg-card);
-            padding: 40px 30px;
-            border-radius: 4px;
-            border: 1px solid var(--border);
-            text-align: center;
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-        }
-
-        .mission-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.05), transparent);
-            transition: left 0.5s;
-        }
-
-        .mission-card:hover::before {
-            left: 100%;
-        }
-
-        .mission-card:hover {
-            border-color: var(--border-neon);
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(0, 229, 255, 0.1);
-        }
-
-        .mission-icon {
-            font-size: 3.5em;
-            margin-bottom: 25px;
-            display: block;
-        }
-
-        .mission-card h3 {
-            color: var(--cyan-neon);
-            margin-bottom: 15px;
-            font-size: 1.3em;
-            font-family: 'Orbitron', sans-serif;
-            letter-spacing: 1px;
-        }
-
-        .mission-card p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-
-        /* AI Courses */
-        .courses-section {
-            background: linear-gradient(135deg, rgba(18, 18, 26, 0.8), rgba(30, 30, 50, 0.8));
-            padding: 50px;
-            border-radius: 4px;
-            border: 1px solid var(--border);
-            position: relative;
-            overflow: hidden;
-            margin-top: 50px;
-            clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px));
-        }
-
-        .courses-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                radial-gradient(circle at 20% 30%, rgba(0, 229, 255, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(229, 57, 53, 0.05) 0%, transparent 50%);
-            pointer-events: none;
-        }
-
-        .courses-section h3 {
-            font-size: 2em;
-            margin-bottom: 15px;
-            text-align: center;
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        .courses-section > p {
-            color: var(--text-secondary);
-            text-align: center;
-            margin-bottom: 40px;
-            font-size: 1.1em;
-            position: relative;
-        }
-
-        .course-content {
-            background: rgba(5, 5, 10, 0.6);
-            padding: 40px;
-            border-radius: 4px;
-            margin-top: 30px;
-            position: relative;
-        }
-
-        .course-content h4 {
-            color: var(--accent-neon);
-            margin-bottom: 25px;
-            font-size: 1.3em;
-            font-family: 'Orbitron', sans-serif;
-            letter-spacing: 1px;
-        }
-
-        .course-content ul {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 15px;
-        }
-
-        .course-content ul li {
-            padding: 15px 20px;
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 4px;
-            border-left: 3px solid var(--accent-neon);
-            color: var(--text-secondary);
-            font-size: 1em;
-            transition: all 0.3s;
-            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-        }
-
-        .course-content ul li::before {
-            content: '✓ ';
-            color: var(--accent-neon);
-            font-weight: bold;
-            margin-right: 8px;
-        }
-
-        .course-content ul li:hover {
-            background: rgba(0, 229, 255, 0.05);
-            border-color: var(--cyan-neon);
-            transform: translateX(5px);
-        }
-
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-            text-align: center;
-        }
-
-        .tool-card {
-            background: rgba(255, 255, 255, 0.02);
-            padding: 25px 15px;
-            border-radius: 4px;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-        }
-
-        .tool-card:hover {
-            border-color: var(--border-neon);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-        }
-
-        .tool-card span {
-            font-size: 2.5em;
-            display: block;
-            margin-bottom: 12px;
-        }
-
-        .tool-card p {
-            color: var(--text-secondary);
-            font-weight: 600;
-            font-size: 0.9em;
-        }
-
-        .notify-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, var(--cyan-neon), #00bcd4);
-            color: #000;
-            padding: 16px 40px;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 700;
-            margin-top: 40px;
-            transition: all 0.3s;
-            font-size: 0.85em;
-            font-family: 'Orbitron', sans-serif;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            box-shadow: 0 8px 30px rgba(0, 229, 255, 0.3);
-            clip-path: polygon(15px 0, 100% 0, calc(100% - 15px) 100%, 0 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .notify-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 40px rgba(0, 229, 255, 0.5);
-        }
-
-        .notify-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            transition: left 0.5s;
-        }
-
-        .notify-btn:hover::before {
-            left: 100%;
-        }
-
-        /* Blog */
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-        }
-
-        .blog-card {
-            background: var(--bg-card);
-            border-radius: 4px;
-            padding: 30px;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-        }
-
-        .blog-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--cyan-neon), var(--accent-neon));
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .blog-card:hover {
-            border-color: var(--border-neon);
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .blog-card:hover::before {
-            opacity: 1;
-        }
-
-        .blog-date {
-            color: var(--accent-neon);
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.8em;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
-        }
-
-        .blog-card h3 {
-            margin-bottom: 15px;
-            font-size: 1.2em;
-            transition: color 0.3s;
-        }
-
-        .blog-card:hover h3 {
-            color: var(--cyan-neon);
-        }
-
-        .blog-card p {
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-            line-height: 1.7;
-        }
-
-        .read-more {
-            color: var(--cyan-neon);
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            transition: all 0.3s;
-        }
-
-        .read-more:hover {
-            gap: 10px;
-            text-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
-        }
-
-        /* Support */
-        .support-header-text {
-            text-align: center;
-            color: var(--text-secondary);
-            max-width: 700px;
-            margin: 0 auto 50px;
-            font-size: 1.1em;
-            line-height: 1.7;
-        }
-
-        .support-options {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .support-card {
-            background: var(--bg-card);
-            padding: 45px 30px;
-            border-radius: 4px;
-            text-align: center;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-        }
-
-        .support-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(0, 229, 255, 0.05) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .support-card:hover::before {
-            opacity: 1;
-        }
-
-        .support-card:hover {
-            border-color: var(--border-neon);
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .support-card-icon {
-            font-size: 3em;
-            margin-bottom: 20px;
-        }
-
-        .support-card h3 {
-            margin-bottom: 12px;
-            font-size: 1.3em;
-        }
-
-        .support-card p {
-            color: var(--text-secondary);
-            margin-bottom: 25px;
-        }
-
-        .support-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, var(--accent-neon), #ff6b6b);
-            color: white;
-            padding: 14px 30px;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 700;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.8em;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            transition: all 0.3s;
-            border: none;
-            box-shadow: 0 5px 20px rgba(229, 57, 53, 0.3);
-            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .support-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(229, 57, 53, 0.5);
-        }
-
-        .support-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.5s;
-        }
-
-        .support-btn:hover::before {
-            left: 100%;
-        }
-
-        /* Community */
-        .community-header-text {
-            text-align: center;
-            color: var(--text-secondary);
-            max-width: 700px;
-            margin: 0 auto 50px;
-            font-size: 1.1em;
-            line-height: 1.7;
-        }
-
-        .community-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .community-card {
-            background: var(--bg-card);
-            padding: 40px 30px;
-            border-radius: 4px;
-            text-align: center;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-        }
-
-        .community-card:hover {
-            border-color: var(--border-neon);
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .community-card-icon {
-            font-size: 3em;
-            margin-bottom: 20px;
-        }
-
-        .community-card h3 {
-            margin-bottom: 12px;
-            font-size: 1.3em;
-        }
-
-        .community-card p {
-            color: var(--text-secondary);
-            margin-bottom: 25px;
-            line-height: 1.7;
-        }
-
-        .community-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(0, 229, 255, 0.08);
-            color: var(--cyan-neon);
-            padding: 12px 25px;
-            border-radius: 4px;
-            text-decoration: none;
-            border: 1px solid var(--border-neon);
-            transition: all 0.3s;
-            font-weight: 600;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.8em;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
-        }
-
-        .community-btn:hover {
-            background: rgba(0, 229, 255, 0.2);
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
-            transform: translateY(-2px);
-        }
-
-        /* Sponsors */
-        .sponsors-content {
-            max-width: 900px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .sponsors-content > p {
-            color: var(--text-secondary);
-            margin-bottom: 40px;
-            font-size: 1.15em;
-            line-height: 1.7;
-        }
-
-        .sponsor-benefits {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 25px;
-            margin: 50px 0;
-        }
-
-        .benefit-card {
-            background: var(--bg-card);
-            padding: 30px 20px;
-            border-radius: 4px;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
-        }
-
-        .benefit-card:hover {
-            border-color: var(--border-neon);
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .benefit-card h4 {
-            color: var(--cyan-neon);
-            margin-bottom: 10px;
-            font-size: 1.1em;
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        .benefit-card p {
-            color: var(--text-secondary);
-            font-size: 0.95em;
-            line-height: 1.6;
-        }
-
-        /* Contact */
-        .contact-container {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 60px;
-        }
-
-        .contact-info h3 {
-            margin-bottom: 20px;
-            font-size: 1.5em;
-        }
-
-        .contact-info > p {
-            color: var(--text-secondary);
-            margin-bottom: 35px;
-            line-height: 1.7;
-            font-size: 1.05em;
-        }
-
-        .contact-details div {
-            margin-bottom: 25px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .contact-details div:last-child {
-            border-bottom: none;
-        }
-
-        .contact-details strong {
-            color: var(--cyan-neon);
-            display: block;
-            margin-bottom: 5px;
-            font-size: 0.95em;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        .contact-details span {
-            color: var(--text-secondary);
-        }
-
-        .contact-form {
-            background: var(--bg-card);
-            padding: 40px;
-            border-radius: 4px;
-            border: 1px solid var(--border);
-            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-        }
-
-        .contact-form form {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            background: rgba(5, 5, 10, 0.8);
-            border: 1px solid var(--border);
-            color: var(--text-primary);
-            padding: 16px 20px;
-            margin-bottom: 20px;
-            border-radius: 4px;
-            font-size: 16px;
-            font-family: 'Rajdhani', sans-serif;
-            transition: all 0.3s;
-        }
-
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            outline: none;
-            border-color: var(--cyan-neon);
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.1);
-        }
-
-        .contact-form input::placeholder,
-        .contact-form textarea::placeholder {
-            color: var(--text-secondary);
-        }
-
-        .contact-form textarea {
-            height: 160px;
-            resize: vertical;
-        }
-
-        .contact-form button {
-            background: linear-gradient(135deg, var(--cyan-neon), #00bcd4);
-            color: #000;
-            padding: 16px 35px;
-            border: none;
-            border-radius: 4px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-weight: 700;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            font-family: 'Orbitron', sans-serif;
-            box-shadow: 0 5px 20px rgba(0, 229, 255, 0.3);
-            clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
-        }
-
-        .contact-form button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0, 229, 255, 0.5);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--bg-secondary);
-            padding: 60px 0 40px;
-            border-top: 1px solid var(--border);
-            position: relative;
-        }
-
-        footer::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--border-neon), transparent);
-            opacity: 0.5;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr 1fr;
-            gap: 50px;
-            margin-bottom: 50px;
-        }
-
-        .footer-section h4 {
-            margin-bottom: 25px;
-            color: var(--text-primary);
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.9em;
-            letter-spacing: 2px;
-        }
-
-        .footer-brand p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 12px;
-        }
-
-        .footer-section a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: all 0.3s;
-            display: inline-block;
-        }
-
-        .footer-section a:hover {
-            color: var(--cyan-neon);
-            transform: translateX(5px);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 40px;
-            border-top: 1px solid var(--border);
-            color: var(--text-secondary);
-            font-size: 0.9em;
-        }
-
-        .footer-bottom a {
-            color: var(--cyan-neon);
-            text-decoration: none;
-        }
-
-        /* Scan Lines Effect */
-        .scanlines {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 9999;
-            opacity: 0.03;
-            background: repeating-linear-gradient(
-                0deg,
-                transparent,
-                transparent 2px,
-                rgba(0, 229, 255, 0.1) 2px,
-                rgba(0, 229, 255, 0.1) 4px
-            );
-        }
-
-        /* ==================== RESPONSIVE ==================== */
-        @media (max-width: 1150px) {
-            .nav-links {
-                display: none;
-            }
-
-            .lang-switch {
-                display: none;
-            }
-
-            .mobile-toggle {
-                display: flex;
-            }
-
-            .nav-links.mobile-open {
-                display: flex;
-                flex-direction: column;
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100vh;
-                background: rgba(5, 5, 10, 0.98);
-                backdrop-filter: blur(20px);
-                justify-content: center;
-                align-items: center;
-                z-index: 100;
-                gap: 20px;
-                border-radius: 0;
-                padding: 40px;
-                border: none;
-            }
-
-            .nav-links.mobile-open a {
-                font-size: 1.3em;
-                padding: 15px 30px;
-            }
-
-            .hero-content {
-                padding: 120px 30px 50px 40px;
-            }
-
-            .hero-title {
-                font-size: 3em;
-            }
-
-            .about-content,
-            .contact-container {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .hero-content {
-                padding: 120px 20px 50px 20px;
-                max-width: 100%;
-            }
-
-            .hero-title {
-                font-size: 2.2em;
-                letter-spacing: 4px;
-            }
-
-            .hero-subtitle {
-                font-size: 1.1em;
-            }
-
-            .hero-actions {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            .btn-sci-fi {
-                width: 100%;
-                max-width: 300px;
-                text-align: center;
-            }
-
-            .about-stats {
-                grid-template-columns: 1fr;
-            }
-
-            .section-title {
-                font-size: 1.8em;
-            }
-
-            .courses-section {
-                padding: 30px 20px;
-            }
-
-            .course-content {
-                padding: 25px 15px;
-            }
-
-            .blog-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-
-            .hero-badge {
-                font-size: 0.65em;
-            }
-
-            .hero-socials {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .logo-text {
-                display: none;
-            }
+        .support-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 10, 10, 0.9); z-index: 1;
+        }
+        .support-content { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+        .fundraiser-card {
+            background: rgba(20, 20, 20, 0.95); border: 2px solid var(--accent-yellow);
+            border-radius: 12px; padding: 3rem; margin: 3rem 0; text-align: left;
+        }
+        .fundraiser-card h3 { font-size: 2rem; color: var(--accent-yellow); margin-bottom: 1rem; font-weight: 700; }
+        .support-options { display: flex; gap: 2rem; margin-top: 3rem; flex-wrap: wrap; justify-content: center; }
+        .support-card { flex: 1; min-width: 250px; background: rgba(20, 20, 20, 0.95); padding: 2rem; border-radius: 8px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+
+        /* CONTACT SECTION */
+        .contact-form { max-width: 600px; margin: 3rem auto 0; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-control { width: 100%; padding: 15px; background: var(--bg-card); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; color: white; font-family: var(--font-main); font-size: 1rem; }
+        .form-control:focus { outline: none; border-color: var(--accent-yellow); }
+
+        /* FOOTER */
+        footer { padding: 4rem 5% 2rem; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; color: var(--text-muted); font-size: 0.9rem; background: rgba(5,5,5,0.95); position: relative; z-index: 1; }
+        .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; }
+
+        /* FLOATING SUPPORT */
+        .floating-support { position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+        .floating-menu { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px; display: none; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .floating-menu.active { display: flex; }
+        .floating-btn { 
+            background: var(--accent-yellow); color: #000; border: none; 
+            padding: 12px 24px; border-radius: 30px; font-weight: 700; 
+            cursor: pointer; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4); 
+            transition: 0.3s; display: flex; align-items: center; gap: 8px; font-family: var(--font-main);
+        }
+        .floating-btn:hover { background: #fff; transform: scale(1.05); }
+        .floating-link { padding: 8px 16px; background: rgba(255,255,255,0.05); border-radius: 6px; font-size: 0.85rem; text-align: center; }
+        .floating-link:hover { background: rgba(255,255,255,0.1); }
+
+        @media (max-width: 768px) {
+            .hero-name { font-size: 3.5rem; }
+            .hero-animated-text { font-size: 2rem; }
+            .nav-links { display: none; }
+            .section-title { font-size: 2.2rem; }
+            .counter-number { font-size: 4rem; }
+            .carousel-slide { flex-direction: column; align-items: center; }
         }
     </style>
 </head>
 <body>
-    <!-- Scan Lines Effect -->
-    <div class="scanlines"></div>
 
-    <!-- Floating Support Button -->
-    <a href="#support" class="floating-support">💖 Support Me</a>
+    <!-- GLOBAL BACKGROUND VIDEO -->
+    <video class="site-bg-video" src="logo-bg.mp4" autoplay loop muted playsinline></video>
 
-    <!-- Navigation -->
-    <nav class="nav-wrapper" id="navbar">
-        <div class="container nav-container">
-            <a href="#" class="logo-wrapper">
-                <div class="logo-icon">
-                    <img src="logo.png" alt="Afghandax Logo">
-                </div>
-                <div class="logo-text">
-                    <span class="glitch-name" data-text="AFGHANDAX">AFGHANDAX</span>
-                    <span class="logo-subtitle">Political Content Creator</span>
-                </div>
-            </a>
-
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#about">About</a></li>
-                <li><a href="#mission">Mission</a></li>
-                <li><a href="#courses">AI Courses</a></li>
-                <li><a href="#blog">News</a></li>
-                <li><a href="#community">Community</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="#support" class="nav-support">❤️ Support</a></li>
-            </ul>
-
-            <div class="lang-switch">
-                <button class="lang-btn active" onclick="switchLang('en')">EN</button>
-                <button class="lang-btn" onclick="switchLang('fa')">FA</button>
-                <button class="lang-btn" onclick="switchLang('de')">DE</button>
-            </div>
-
-            <div class="mobile-toggle" id="mobileToggle" onclick="toggleMobileMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+    <nav>
+        <div class="logo-container">
+            <img src="logo.png" alt="Afghandax Logo" class="logo">
+            <div class="logo-text">Afghandax</div>
         </div>
+        <ul class="nav-links">
+            <li><a href="#instagram">Instagram</a></li>
+            <li><a href="#content">Content</a></li>
+            <li><a href="#edits">Edits</a></li>
+            <li><a href="#support">Support</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
     </nav>
 
-    <!-- ==================== HERO SECTION ==================== -->
-    
-    <!-- English Hero -->
-    <section class="hero-container lang-content active" id="content-en">
-        <div class="hero-bg-image" style="background-image: url('bild.png');"></div>
-        <div class="hero-bg-overlay"></div>
-        <div class="hero-scanlines"></div>
-
+    <!-- HERO -->
+    <section class="hero">
         <div class="hero-content">
-            <div class="hero-badge">Independent Media · AI Powered</div>
-            <h1 class="hero-title">
-                <span class="title-glitch" data-text="AFGHANDAX">AFGHANDAX</span>
-            </h1>
-            <p class="hero-subtitle">
-                <strong>AI-Powered Videos</strong> · <strong>Unbiased Stories</strong> · Afghanistan & Iran News<br>
-                Content in English, Persian/Dari & German 🌍
-            </p>
-            <div class="hero-actions">
-                <a href="#support" class="btn-sci-fi btn-sci-fi-primary">💰 Support My Work</a>
-                <a href="#about" class="btn-sci-fi btn-sci-fi-secondary">Discover More →</a>
+            <h1 class="hero-name">Afghandax</h1>
+            <div class="hero-animated-text">
+                <span id="typewriter"></span><span class="cursor" style="color:var(--accent-yellow); animation: blink 1s infinite;">|</span>
             </div>
-            <div class="hero-socials">
-                <a href="https://instagram.com/afghandax" class="social-pill" target="_blank"> Instagram</a>
-                <a href="https://tiktok.com/@afghandaxx" class="social-pill" target="_blank">🎵 TikTok</a>
-                <a href="https://www.youtube.com/@afghandax" class="social-pill" target="_blank">📺 YouTube</a>
-                <a href="https://t.me/afghandaxx" class="social-pill" target="_blank">📢 Telegram</a>
-            </div>
-        </div>
-
-        <div class="scroll-indicator">
-            <span>Scroll Down</span>
-            <div class="scroll-arrow"></div>
-        </div>
-    </section>
-
-    <!-- Persian Hero -->
-    <section class="hero-container lang-content" id="content-fa">
-        <div class="hero-bg-image" style="background-image: url('bild.png');"></div>
-        <div class="hero-bg-overlay"></div>
-        <div class="hero-scanlines"></div>
-
-        <div class="hero-content">
-            <div class="hero-badge">رسانه مستقل · مبتنی بر هوش مصنوعی</div>
-            <h1 class="hero-title">
-                <span class="title-glitch" data-text="افغاندَکس">افغاندَکس</span>
-            </h1>
-            <p class="hero-subtitle">
-                <strong>ویدیوهای هوش مصنوعی</strong> · <strong>داستان‌های بی‌طرفانه</strong> · اخبار افغانستان و ایران<br>
-                محتوا به انگلیسی، فارسی/دری و آلمانی 
-            </p>
-            <div class="hero-actions">
-                <a href="#support" class="btn-sci-fi btn-sci-fi-primary">💰 حمایت از من</a>
-                <a href="#about" class="btn-sci-fi btn-sci-fi-secondary">بیشتر بدانید →</a>
-            </div>
-            <div class="hero-socials">
-                <a href="https://instagram.com/afghandax" class="social-pill" target="_blank">📷 اینستاگرام</a>
-                <a href="https://tiktok.com/@afghandaxx" class="social-pill" target="_blank">🎵 تیک‌تاک</a>
-                <a href="https://www.youtube.com/@afghandax" class="social-pill" target="_blank">📺 یوتیوب</a>
-                <a href="https://t.me/afghandaxx" class="social-pill" target="_blank">📢 تلگرام</a>
+            <p class="hero-tagline">AI-Powered Videos · Unbiased Stories · Afghanistan & Iran News. Content in English, Persian/Dari.</p>
+            <div class="hero-buttons">
+                <a href="#support" class="btn btn-primary">Support My Work</a>
+                <a href="#instagram" class="btn btn-outline">Watch Latest Videos</a>
             </div>
         </div>
     </section>
 
-    <!-- German Hero -->
-    <section class="hero-container lang-content" id="content-de">
-        <div class="hero-bg-image" style="background-image: url('bild.png');"></div>
-        <div class="hero-bg-overlay"></div>
-        <div class="hero-scanlines"></div>
-
-        <div class="hero-content">
-            <div class="hero-badge">Unabhängige Medien · KI-gestützt</div>
-            <h1 class="hero-title">
-                <span class="title-glitch" data-text="AFGHANDAX">AFGHANDAX</span>
-            </h1>
-            <p class="hero-subtitle">
-                <strong>KI-Videos</strong> · <strong>Unvoreingenommene Geschichten</strong> · Afghanistan & Iran News<br>
-                Inhalte auf Englisch, Persisch/Dari & Deutsch 🌍
-            </p>
-            <div class="hero-actions">
-                <a href="#support" class="btn-sci-fi btn-sci-fi-primary">💰 Unterstütze Mich</a>
-                <a href="#about" class="btn-sci-fi btn-sci-fi-secondary">Mehr Entdecken →</a>
+    <!-- INSTAGRAM CAROUSEL (Manual Only) -->
+    <section id="instagram">
+        <p class="section-subtitle">01 — Instagram Content</p>
+        <h2 class="section-title" id="insta-title">Politics & Predictions</h2>
+        
+        <div class="carousel-wrapper" id="insta-carousel">
+            <button class="carousel-btn prev">❮</button>
+            <button class="carousel-btn next">❯</button>
+            
+            <div class="carousel-track">
+                <!-- Slide 1: Politics -->
+                <div class="carousel-slide" data-title="Politics & Predictions">
+                    <a href="https://www.instagram.com/reel/DT7-TE4Defd/" target="_blank" class="card">
+                        <img src="insta1.jpg" alt="Politics" class="card-img vertical">
+                        <div class="card-body"><h4 class="card-title">Political Analysis</h4><span class="card-link">Watch on Instagram ↗</span></div>
+                    </a>
+                    <a href="https://www.instagram.com/reel/DVd4uhhjHS1/" target="_blank" class="card">
+                        <img src="insta2.jpg" alt="Politics" class="card-img vertical">
+                        <div class="card-body"><h4 class="card-title">Iran War Analysis</h4><span class="card-link">Watch on Instagram ↗</span></div>
+                    </a>
+                    <a href="https://www.instagram.com/reel/DV3uLhyjH5n/" target="_blank" class="card">
+                        <img src="insta3.jpg" alt="Politics" class="card-img vertical">
+                        <div class="card-body"><h4 class="card-title">Future Predictions</h4><span class="card-link">Watch on Instagram ↗</span></div>
+                    </a>
+                </div>
+                <!-- Slide 2: AFG -->
+                <div class="carousel-slide" data-title="Afghanistan & Women's Rights">
+                    <a href="https://www.instagram.com/reel/DVq0f14oDtO/" target="_blank" class="card">
+                        <img src="afg1.jpg" alt="AFG" class="card-img vertical">
+                        <div class="card-body"><h4 class="card-title">Women's Rights</h4><span class="card-link">Watch on Instagram ↗</span></div>
+                    </a>
+                    <a href="https://www.instagram.com/reel/DW1bdO2jfOb/" target="_blank" class="card">
+                        <img src="afg2.jpg" alt="AFG" class="card-img vertical">
+                        <div class="card-body"><h4 class="card-title">Afghanistan Today</h4><span class="card-link">Watch on Instagram ↗</span></div>
+                    </a>
+                    <a href="https://www.instagram.com/reel/DYjssMSNKMm/" target="_blank" class="card">
+                        <img src="afg3.jpg" alt="AFG" class="card-img vertical">
+                        <div class="card-body"><h4 class="card-title">Untold Stories</h4><span class="card-link">Watch on Instagram ↗</span></div>
+                    </a>
+                </div>
+                <!-- Slide 3: Music -->
+                <div class="carousel-slide" data-title="Music & RapDari">
+                    <a href="https://www.instagram.com/reel/DE9p1ucAt6r/" target="_blank" class="card">
+                        <img src="music1.jpg" alt="Music" class="card-img vertical">
+                        <div class="card-body"><h4 class="card-title">RapDari Culture</h4><span class="card-link">Watch on Instagram ↗</span></div>
+                    </a>
+                    <a href="https://www.instagram.com/reel/DFkY7lXAGwE/" target="_blank" class="card">
+                        <img src="music2.jpg" alt="Music" class="card-img vertical">
+                        <div class="card-body"><h4 class="card-title">Music Analysis</h4><span class="card-link">Watch on Instagram ↗</span></div>
+                    </a>
+                    <a href="https://www.instagram.com/reel/DO3H38sAPVj/" target="_blank" class="card">
+                        <img src="music3.jpg" alt="Music" class="card-img vertical">
+                        <div class="card-body"><h4 class="card-title">Afghan Music Scene</h4><span class="card-link">Watch on Instagram ↗</span></div>
+                    </a>
+                </div>
             </div>
-            <div class="hero-socials">
-                <a href="https://instagram.com/afghandax" class="social-pill" target="_blank">📷 Instagram</a>
-                <a href="https://tiktok.com/@afghandaxx" class="social-pill" target="_blank"> TikTok</a>
-                <a href="https://www.youtube.com/@afghandax" class="social-pill" target="_blank">📺 YouTube</a>
-                <a href="https://t.me/afghandaxx" class="social-pill" target="_blank">📢 Telegram</a>
-            </div>
+            <div class="carousel-dots"></div>
         </div>
     </section>
 
-    <!-- ==================== ABOUT SECTION ==================== -->
-    <section id="about-en" class="section lang-content active" data-lang="en">
-        <div class="container">
-            <h2 class="section-title">About <span>Me</span></h2>
-            <div class="afghan-divider">
-                <div class="line"></div>
-                <div class="diamond"></div>
-                <div class="line"></div>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>I'm <strong>Afghandax</strong>, a political content creator and digital storyteller. I create AI-powered videos and commentary focused on Afghanistan, Iran, and Middle East politics.</p>
-                    <p>My content is for the <strong>artistic, ambitious, and curious</strong> – people who want to understand the world beyond headlines. I believe in truth, creative expression, and using technology to tell stories that matter.</p>
-                    <p>With <strong>millions of views</strong> and growing engagement across platforms, I'm building a community of informed citizens who care about what's really happening in the world.</p>
-                    <div class="about-stats">
-                        <div class="stat-card">
-                            <span class="stat-icon">📈</span>
-                            <div class="stat-label">Fast Growing</div>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-icon">⚖️</span>
-                            <div class="stat-label">Not Biased</div>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-icon">🎯</span>
-                            <div class="stat-label">Unique Stories</div>
-                        </div>
-                    </div>
+    <!-- MERGED CONTENT CAROUSEL (Manual Only) -->
+    <section id="content">
+        <p class="section-subtitle">02 — YouTube Content</p>
+        <h2 class="section-title" id="content-title">Rap Gap</h2>
+        
+        <div class="carousel-wrapper" id="content-carousel">
+            <button class="carousel-btn prev">❮</button>
+            <button class="carousel-btn next">❯</button>
+            
+            <div class="carousel-track">
+                <!-- Slide 1: Rap Gap Interviews -->
+                <div class="carousel-slide" data-title="Rap Gap">
+                    <a href="https://www.youtube.com/watch?v=0bwwZ4CrCtc" target="_blank" class="card">
+                        <img src="int1.jpg" alt="Zartosht" class="card-img">
+                        <div class="card-body"><h4 class="card-title">With Zartosht</h4><span class="card-link">Watch on YouTube ↗</span></div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=x5ESnXLL2ZQ" target="_blank" class="card">
+                        <img src="int2.jpg" alt="Seraj" class="card-img">
+                        <div class="card-body"><h4 class="card-title">With Seraj</h4><span class="card-link">Watch on YouTube ↗</span></div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=qQTzg2ERRew" target="_blank" class="card">
+                        <img src="int3.jpg" alt="Pendar" class="card-img">
+                        <div class="card-body"><h4 class="card-title">With Pendar</h4><span class="card-link">Watch on YouTube ↗</span></div>
+                    </a>
                 </div>
-                <div class="about-image">
-                    <div class="about-image-wrapper">
-                        <img src="logo.png" alt="Afghandax Logo">
-                    </div>
+                <!-- Slide 2: versatile.videos Shows -->
+                <div class="carousel-slide" data-title="versatile.videos">
+                    <a href="https://www.youtube.com/watch?v=GFPsjQMJAzU" target="_blank" class="card">
+                        <img src="show1.jpg" alt="NEX" class="card-img">
+                        <div class="card-body"><h4 class="card-title">NEX Show</h4><span class="card-link">Watch on YouTube ↗</span></div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=9ZBF1EcaFLY" target="_blank" class="card">
+                        <img src="show2.jpg" alt="BTS" class="card-img">
+                        <div class="card-body"><h4 class="card-title">Behind The Scenes</h4><span class="card-link">Watch on YouTube ↗</span></div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=dhOjjblHVTk" target="_blank" class="card">
+                        <img src="show3.jpg" alt="Rap Battle" class="card-img">
+                        <div class="card-body"><h4 class="card-title">NEX Rap Battle</h4><span class="card-link">Watch on YouTube ↗</span></div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=MkM9sDWBJv4" target="_blank" class="card">
+                        <img src="show4.jpg" alt="Blind Date" class="card-img">
+                        <div class="card-body"><h4 class="card-title">First Afghan Blind Date</h4><span class="card-link">Watch on YouTube ↗</span></div>
+                    </a>
                 </div>
             </div>
+            <div class="carousel-dots"></div>
         </div>
     </section>
 
-    <section id="about-fa" class="section lang-content" data-lang="fa">
-        <div class="container">
-            <h2 class="section-title">درباره <span>من</span></h2>
-            <div class="afghan-divider">
-                <div class="line"></div>
-                <div class="diamond"></div>
-                <div class="line"></div>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>من <strong>افغاندَکس</strong> هستم، خالق محتوای سیاسی و داستان‌سرای دیجیتال. من ویدیوها و تفسیرهای مبتنی بر هوش مصنوعی درباره افغانستان، ایران و سیاست خاورمیانه ایجاد می‌کنم.</p>
-                    <p>محتوای من برای افراد <strong>هنرمند، بلندپرواز و کنجکاو</strong> است – کسانی که می‌خواهند فراتر از تیترها جهان را درک کنند.</p>
-                    <p>با <strong>میلیون‌ها بازدید</strong> و تعامل در حال رشد، من جامعه‌ای از شهروندان آگاه را می‌سازم.</p>
-                    <div class="about-stats">
-                        <div class="stat-card">
-                            <span class="stat-icon"></span>
-                            <div class="stat-label">رشد سریع</div>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-icon">⚖️</span>
-                            <div class="stat-label">بی‌طرف</div>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-icon">🎯</span>
-                            <div class="stat-label">داستان‌های بی‌نظیر</div>
-                        </div>
-                    </div>
+    <!-- YOUTUBE EDITS CAROUSEL -->
+    <section id="edits">
+        <p class="section-subtitle">03 — Edits & Music Videos</p>
+        <h2 class="section-title">Visual Storytelling</h2>
+        
+        <div class="carousel-wrapper" id="edit-carousel">
+            <button class="carousel-btn prev">❮</button>
+            <button class="carousel-btn next">❯</button>
+            <div class="carousel-track">
+                <!-- Slide 1: First 4 edits -->
+                <div class="carousel-slide">
+                    <a href="https://www.youtube.com/watch?v=d1yKaedyw7E" target="_blank" class="card">
+                        <img src="edit1.jpg" alt="Edit" class="card-img"><div class="card-body"><h4 class="card-title">Music Video Edit 1</h4><span class="card-link">Watch ↗</span></div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=d1EPkZlCv8M" target="_blank" class="card">
+                        <img src="edit2.jpg" alt="Edit" class="card-img"><div class="card-body"><h4 class="card-title">Music Video Edit 2</h4><span class="card-link">Watch ↗</span></div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=cGSmUG4KxpA" target="_blank" class="card">
+                        <img src="edit3.jpg" alt="Edit" class="card-img"><div class="card-body"><h4 class="card-title">Music Video Edit 3</h4><span class="card-link">Watch ↗</span></div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=9SOxbFKPk8I" target="_blank" class="card">
+                        <img src="edit4.jpg" alt="Edit" class="card-img"><div class="card-body"><h4 class="card-title">Music Video Edit 4</h4><span class="card-link">Watch ↗</span></div>
+                    </a>
                 </div>
-                <div class="about-image">
-                    <div class="about-image-wrapper">
-                        <img src="logo.png" alt="Afghandax Logo">
-                    </div>
+                <!-- Slide 2: Last 3 edits -->
+                <div class="carousel-slide">
+                    <a href="https://www.youtube.com/watch?v=Vk9zhcg3A_w" target="_blank" class="card">
+                        <img src="edit5.jpg" alt="Edit" class="card-img"><div class="card-body"><h4 class="card-title">Music Video Edit 5</h4><span class="card-link">Watch ↗</span></div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=m_6HMLHfBag" target="_blank" class="card">
+                        <img src="edit6.jpg" alt="Edit" class="card-img"><div class="card-body"><h4 class="card-title">Music Video Edit 6</h4><span class="card-link">Watch ↗</span></div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=RtZaF30Xy7s" target="_blank" class="card">
+                        <img src="edit7.jpg" alt="Edit" class="card-img"><div class="card-body"><h4 class="card-title">Music Video Edit 7</h4><span class="card-link">Watch ↗</span></div>
+                    </a>
                 </div>
             </div>
+            <div class="carousel-dots"></div>
         </div>
     </section>
 
-    <section id="about-de" class="section lang-content" data-lang="de">
-        <div class="container">
-            <h2 class="section-title">Über <span>Mich</span></h2>
-            <div class="afghan-divider">
-                <div class="line"></div>
-                <div class="diamond"></div>
-                <div class="line"></div>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>Ich bin <strong>Afghandax</strong>, ein politischer Content Creator und digitaler Geschichtenerzähler. Ich erstelle KI-gestützte Videos und Kommentare über Afghanistan, Iran und Nahost-Politik.</p>
-                    <p>Meine Inhalte sind für <strong>künstlerische, ambitionierte und neugierige</strong> Menschen – die die Welt jenseits der Schlagzeilen verstehen wollen.</p>
-                    <p>Mit <strong>Millionen von Aufrufen</strong> und wachsendem Engagement baue ich eine Community informierter Bürger auf.</p>
-                    <div class="about-stats">
-                        <div class="stat-card">
-                            <span class="stat-icon">📈</span>
-                            <div class="stat-label">Schnell wachsend</div>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-icon">⚖️</span>
-                            <div class="stat-label">Nicht voreingenommen</div>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-icon">🎯</span>
-                            <div class="stat-label">Einzigartige Geschichten</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-image">
-                    <div class="about-image-wrapper">
-                        <img src="logo.png" alt="Afghandax Logo">
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- COUNTER -->
+    <section class="counter-section">
+        <p class="section-subtitle">04 — Reach</p>
+        <div class="counter-number"><span id="counter">0</span>K+</div>
+        <div class="counter-label">Followers across all platforms</div>
+        <p style="max-width: 600px; margin: 2rem auto 0; color: var(--text-muted);">Instagram, TikTok, and YouTube combined. And that's only part of the story.</p>
     </section>
 
-    <!-- ==================== MISSION SECTION ==================== -->
-    <section id="mission" class="section">
-        <div class="container">
-            <h2 class="section-title">My <span>Mission</span></h2>
-            <div class="afghan-divider">
-                <div class="line"></div>
-                <div class="diamond"></div>
-                <div class="line"></div>
+    <!-- SUPPORT -->
+    <section id="support" class="support-section">
+        <div class="support-overlay"></div>
+        <div class="support-content">
+            <p class="section-subtitle">05 — Support</p>
+            <h2 class="section-title">Support Independent Media</h2>
+            
+            <div class="fundraiser-card">
+                <h3>🎬 Afghan Women's Education Documentary</h3>
+                <p>Help us tell the untold stories of Afghan women and their fight for education. Your contribution brings these vital stories to light and supports independent journalism.</p>
+                <br>
+                <a href="https://www.gofundme.com/f/afghandax-afghan-womens-education-doc" target="_blank" class="btn btn-primary">Support on GoFundMe ↗</a>
             </div>
-            <div class="mission-grid">
-                <div class="mission-card">
-                    <span class="mission-icon">🎯</span>
-                    <h3>Truth & Transparency</h3>
-                    <p>I present facts without bias. My content is researched and aimed at helping people form their own informed opinions.</p>
-                </div>
-                <div class="mission-card">
-                    <span class="mission-icon"></span>
-                    <h3>Amplify Voices</h3>
-                    <p>Stories from Afghanistan and Iran deserve to be heard. I use my platform to bring attention to issues that matter.</p>
-                </div>
-                <div class="mission-card">
-                    <span class="mission-icon"></span>
-                    <h3>AI Innovation</h3>
-                    <p>I leverage cutting-edge AI technology to create visually compelling content that makes complex topics accessible.</p>
-                </div>
-                <div class="mission-card">
-                    <span class="mission-icon">💬</span>
-                    <h3>Start Conversations</h3>
-                    <p>Real change happens through dialogue. I create content that encourages discussion and understanding.</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ==================== AI COURSES SECTION ==================== -->
-    <section id="courses" class="section">
-        <div class="container">
-            <h2 class="section-title">AI <span>Courses</span> 🤖</h2>
-            <div class="afghan-divider">
-                <div class="line"></div>
-                <div class="diamond"></div>
-                <div class="line"></div>
-            </div>
-            <div class="courses-section">
-                <h3>Coming Soon: Master AI Content Creation</h3>
-                <p>Learn everything I use to create viral AI-powered political content. From beginner to advanced – I'll teach you my entire workflow.</p>
-
-                <div class="course-content">
-                    <h4> What You'll Learn:</h4>
-                    <ul>
-                        <li>AI Video Generation (full workflow)</li>
-                        <li>Image Generation & Editing</li>
-                        <li>Voice Cloning & Audio Processing</li>
-                        <li>Script Writing for Political Content</li>
-                        <li>ComfyUI Advanced Techniques</li>
-                        <li>Stable Diffusion Mastery</li>
-                        <li>Video Editing with AI Tools</li>
-                        <li>Content Strategy & Growth</li>
-                        <li>Monetization Methods</li>
-                        <li>Building a Personal Brand</li>
-                    </ul>
-
-                    <h4 style="margin-top: 35px;">🛠️ Tools We'll Cover:</h4>
-                    <div class="tools-grid">
-                        <div class="tool-card">
-                            <span>🎨</span>
-                            <p>ComfyUI</p>
-                        </div>
-                        <div class="tool-card">
-                            <span>🖼️</span>
-                            <p>Stable Diffusion</p>
-                        </div>
-                        <div class="tool-card">
-                            <span>🎬</span>
-                            <p>Runway ML</p>
-                        </div>
-                        <div class="tool-card">
-                            <span>🎙️</span>
-                            <p>ElevenLabs</p>
-                        </div>
-                        <div class="tool-card">
-                            <span>✂️</span>
-                            <p>Premiere Pro</p>
-                        </div>
-                        <div class="tool-card">
-                            <span></span>
-                            <p>Midjourney</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div style="text-align: center;">
-                    <a href="#contact" class="notify-btn">📧 Get Notified When Courses Launch</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== BLOG SECTION ==================== -->
-    <section id="blog" class="section">
-        <div class="container">
-            <h2 class="section-title">News & <span>Articles</span></h2>
-            <div class="afghan-divider">
-                <div class="line"></div>
-                <div class="diamond"></div>
-                <div class="line"></div>
-            </div>
-            <div class="blog-grid">
-                <div class="blog-card">
-                    <div class="blog-date">March 23, 2026</div>
-                    <h3>Welcome to Afghandax.com</h3>
-                    <p>This is just the beginning. I'm building this platform to share longer-form content, connect with my community, and create something that lasts beyond social media algorithms.</p>
-                    <a href="#" class="read-more">Read More →</a>
-                </div>
-                <div class="blog-card">
-                    <div class="blog-date">Coming Soon</div>
-                    <h3>How I Use AI to Create Political Content</h3>
-                    <p>A behind-the-scenes look at my workflow, tools, and techniques for creating engaging AI-powered videos.</p>
-                    <a href="#" class="read-more">Read More →</a>
-                </div>
-                <div class="blog-card">
-                    <div class="blog-date">Coming Soon</div>
-                    <h3>Why Independent Media Matters</h3>
-                    <p>Traditional media has agendas. Here's why I believe in independent content creation.</p>
-                    <a href="#" class="read-more">Read More →</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== SUPPORT SECTION ==================== -->
-    <section id="support" class="section">
-        <div class="container">
-            <h2 class="section-title">Support My <span>Work</span> ❤️</h2>
-            <p class="support-header-text">Independent content creation requires time, research, and resources. Your support helps me continue producing unbiased content.</p>
             <div class="support-options">
                 <div class="support-card">
-                    <div class="support-card-icon">🅿️</div>
-                    <h3>PayPal</h3>
+                    <h4>PayPal</h4>
                     <p>Direct donation. Quick and secure.</p>
-                    <a href="https://paypal.me/bayat" class="support-btn" target="_blank">Donate via PayPal</a>
+                    <a href="https://paypal.me/bayat" target="_blank" class="btn btn-outline">Donate via PayPal</a>
                 </div>
                 <div class="support-card">
-                    <div class="support-card-icon">☕</div>
-                    <h3>Buy Me a Coffee</h3>
+                    <h4>Buy Me a Coffee</h4>
                     <p>Support with a coffee! Every bit helps.</p>
-                    <a href="https://buymeacoffee.com/afghandax" class="support-btn" target="_blank">Buy Me a Coffee</a>
-                </div>
-                <div class="support-card">
-                    <div class="support-card-icon"></div>
-                    <h3>Sponsorships</h3>
-                    <p>Partner with me for collabs and sponsorships.</p>
-                    <a href="#contact" class="support-btn">Contact for Sponsorship</a>
+                    <a href="https://buymeacoffee.com/afghandax" target="_blank" class="btn btn-outline">Buy Me a Coffee</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== COMMUNITY SECTION ==================== -->
-    <section id="community" class="section">
-        <div class="container">
-            <h2 class="section-title">Join The <span>Community</span></h2>
-            <p class="community-header-text">Connect with like-minded people who care about truth and informed discourse.</p>
-            <div class="community-grid">
-                <div class="community-card">
-                    <div class="community-card-icon"></div>
-                    <h3>Discord</h3>
-                    <p>Join discussions, get updates, and connect with the community.</p>
-                    <a href="https://discord.gg/sQfSZmjpZX" class="community-btn" target="_blank">Join Discord</a>
-                </div>
-                <div class="community-card">
-                    <div class="community-card-icon"></div>
-                    <h3>Telegram</h3>
-                    <p>Instant news updates and exclusive content.</p>
-                    <a href="https://t.me/afghandaxx" class="community-btn" target="_blank">Join Telegram</a>
-                </div>
-                <div class="community-card">
-                    <div class="community-card-icon">📧</div>
-                    <h3>Newsletter</h3>
-                    <p>Weekly updates delivered to your inbox.</p>
-                    <a href="#contact" class="community-btn">Subscribe</a>
-                </div>
+    <!-- CONTACT -->
+    <section id="contact">
+        <p class="section-subtitle">06 — Contact</p>
+        <h2 class="section-title">Let's Talk.</h2>
+        <p style="color: var(--text-muted); text-align: center;">Collabs, sponsorships, or just to say hi.</p>
+        
+        <!-- UPDATED: Form now sends to afghandax@gmail.com -->
+        <form class="contact-form" action="https://formsubmit.co/afghandax@gmail.com" method="POST">
+            <!-- Hidden settings for FormSubmit -->
+            <input type="hidden" name="_subject" value="New Message from Afghandax Website!">
+            <input type="hidden" name="_captcha" value="false">
+            
+            <div class="form-group"><input type="text" name="name" class="form-control" placeholder="Your Name" required></div>
+            <div class="form-group"><input type="email" name="email" class="form-control" placeholder="Your Email" required></div>
+            <div class="form-group">
+                <select name="topic" class="form-control">
+                    <option>What's this about?</option>
+                    <option>Collaboration</option>
+                    <option>Sponsorship</option>
+                    <option>Just saying hi</option>
+                </select>
             </div>
-        </div>
+            <div class="form-group"><textarea name="message" class="form-control" rows="5" placeholder="Your Message" required></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message →</button>
+        </form>
     </section>
 
-    <!-- ==================== SPONSORS SECTION ==================== -->
-    <section id="sponsors" class="section">
-        <div class="container">
-            <h2 class="section-title">Collabs & <span>Sponsorships</span> 🤝</h2>
-            <div class="afghan-divider">
-                <div class="line"></div>
-                <div class="diamond"></div>
-                <div class="line"></div>
-            </div>
-            <div class="sponsors-content">
-                <p>I'm open to collaborations, sponsorships, and partnerships with brands, organizations, and creators who align with my values.</p>
-                <div class="sponsor-benefits">
-                    <div class="benefit-card">
-                        <h4>📊 Reach</h4>
-                        <p>Millions of views across platforms</p>
-                    </div>
-                    <div class="benefit-card">
-                        <h4> Audience</h4>
-                        <p>Politically engaged, global audience</p>
-                    </div>
-                    <div class="benefit-card">
-                        <h4>🎬 Content</h4>
-                        <p>Professional AI-powered videos</p>
-                    </div>
-                    <div class="benefit-card">
-                        <h4> Languages</h4>
-                        <p>English, Persian/Dari, German</p>
-                    </div>
-                </div>
-                <a href="#contact" class="support-btn">Let's Work Together</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== CONTACT SECTION ==================== -->
-    <section id="contact" class="section">
-        <div class="container">
-            <h2 class="section-title">Get In <span>Touch</span></h2>
-            <div class="afghan-divider">
-                <div class="line"></div>
-                <div class="diamond"></div>
-                <div class="line"></div>
-            </div>
-            <div class="contact-container">
-                <div class="contact-info">
-                    <h3>Contact Information</h3>
-                    <p>For collaborations, sponsorships, course inquiries, or just to say hi – reach out! I'm always open to new ideas and suggestions.</p>
-                    <div class="contact-details">
-                        <div>
-                            <strong>Languages</strong>
-                            <span>English, Persian/Dari, German</span>
-                        </div>
-                        <div>
-                            <strong>Response Time</strong>
-                            <span>Usually within 24-48 hours</span>
-                        </div>
-                        <div>
-                            <strong>Open For</strong>
-                            <span>Collabs, Sponsorships, Ideas, Suggestions</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-form">
-                    <form action="https://formspree.io/f/xkoqlabe" method="POST">
-                        <input type="text" name="name" placeholder="Your Name" required>
-                        <input type="email" name="email" placeholder="Your Email" required>
-                        <input type="text" name="subject" placeholder="Subject">
-                        <textarea name="message" placeholder="Your Message - I'm open to ideas! 🚀" required></textarea>
-                        <button type="submit">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== FOOTER ==================== -->
     <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section footer-brand">
-                    <h4>AFGHANDAX</h4>
-                    <p>Political content creator. AI enthusiast. Independent media. <br>Telling the stories that matter.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#mission">Mission</a></li>
-                        <li><a href="#courses">AI Courses</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Social Media</h4>
-                    <ul>
-                        <li><a href="https://instagram.com/afghandax" target="_blank">Instagram</a></li>
-                        <li><a href="https://tiktok.com/@afghandaxx" target="_blank">TikTok</a></li>
-                        <li><a href="https://www.youtube.com/@afghandax" target="_blank">YouTube</a></li>
-                        <li><a href="https://discord.gg/sQfSZmjpZX" target="_blank">Discord</a></li>
-                        <li><a href="https://t.me/afghandaxx" target="_blank">Telegram</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Support</h4>
-                    <ul>
-                        <li><a href="https://paypal.me/bayat" target="_blank">PayPal</a></li>
-                        <li><a href="https://buymeacoffee.com/afghandax" target="_blank">Buy Me a Coffee</a></li>
-                        <li><a href="#contact">Sponsorships</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Afghandax. All rights reserved. | Built with ❤️ and AI</p>
-            </div>
+        <div class="footer-links">
+            <a href="https://instagram.com/afghandax" target="_blank">Instagram</a>
+            <a href="https://tiktok.com/@afghandaxx" target="_blank">TikTok</a>
+            <a href="https://www.youtube.com/@afghandax" target="_blank">YouTube</a>
+            <a href="https://t.me/afghandaxx" target="_blank">Telegram</a>
         </div>
+        <p>© 2026 Afghandax. All rights reserved.</p>
     </footer>
 
-    <!-- ==================== SCRIPTS ==================== -->
+    <!-- FLOATING SUPPORT -->
+    <div class="floating-support">
+        <div class="floating-menu" id="floatingMenu">
+            <a href="https://paypal.me/bayat" target="_blank" class="floating-link">PayPal</a>
+            <a href="https://buymeacoffee.com/afghandax" target="_blank" class="floating-link">Buy Me a Coffee</a>
+        </div>
+        <button class="floating-btn" onclick="toggleFloatingMenu()">❤️ Support Me</button>
+    </div>
+
     <script>
-        // Navbar scroll effect
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
+        // 1. Typewriter Animation
+        const words = ["Politic", "Podcasts", "Shows", "Documentary", "Journalism", "Music", "Rap", "Culture"];
+        let wordIndex = 0, charIndex = 0, isDeleting = false;
+        const textElement = document.getElementById("typewriter");
 
-        // Trigger scrolled state on load if already scrolled
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
+        function type() {
+            const currentWord = words[wordIndex];
+            if (isDeleting) { textElement.textContent = currentWord.substring(0, charIndex - 1); charIndex--; } 
+            else { textElement.textContent = currentWord.substring(0, charIndex + 1); charIndex++; }
+
+            let speed = isDeleting ? 50 : 100;
+            if (!isDeleting && charIndex === currentWord.length) { speed = 2000; isDeleting = true; } 
+            else if (isDeleting && charIndex === 0) { isDeleting = false; wordIndex = (wordIndex + 1) % words.length; speed = 500; }
+            setTimeout(type, speed);
         }
+        document.addEventListener("DOMContentLoaded", type);
 
-        // Language Switcher
-        function switchLang(lang) {
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            event.target.classList.add('active');
-
-            document.querySelectorAll('.lang-content').forEach(content => {
-                content.classList.remove('active');
-            });
-
-            const heroId = `content-${lang}`;
-            const hero = document.getElementById(heroId);
-            if (hero) hero.classList.add('active');
-
-            document.querySelectorAll(`[data-lang="${lang}"]`).forEach(content => {
-                content.classList.add('active');
-            });
-        }
-
-        // Mobile Menu Toggle
-        function toggleMobileMenu() {
-            const navLinks = document.getElementById('navLinks');
-            const toggle = document.getElementById('mobileToggle');
-            navLinks.classList.toggle('mobile-open');
-            
-            const spans = toggle.querySelectorAll('span');
-            if (navLinks.classList.contains('mobile-open')) {
-                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-                spans[1].style.opacity = '0';
-                spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
-            } else {
-                spans[0].style.transform = 'none';
-                spans[1].style.opacity = '1';
-                spans[2].style.transform = 'none';
-            }
-        }
-
-        // Close mobile menu on link click
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                const navLinks = document.getElementById('navLinks');
-                const toggle = document.getElementById('mobileToggle');
-                if (navLinks.classList.contains('mobile-open')) {
-                    navLinks.classList.remove('mobile-open');
-                    const spans = toggle.querySelectorAll('span');
-                    spans[0].style.transform = 'none';
-                    spans[1].style.opacity = '1';
-                    spans[2].style.transform = 'none';
-                }
-            });
-        });
-
-        // Smart Smooth Scroll - Finds visible section regardless of language
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const href = this.getAttribute('href');
-                if (href === '#') return;
-                
-                e.preventDefault();
-                const targetId = href.substring(1);
-                
-                // For shared sections (support, courses, blog, community, sponsors, contact, mission)
-                const sharedSections = ['support', 'courses', 'blog', 'community', 'sponsors', 'contact', 'mission'];
-                
-                if (sharedSections.includes(targetId)) {
-                    const target = document.getElementById(targetId);
-                    if (target) {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                } else if (targetId === 'about') {
-                    // Find the visible about section based on active language
-                    const activeLang = document.querySelector('.lang-btn.active');
-                    const lang = activeLang ? activeLang.textContent.toLowerCase() : 'en';
-                    const aboutId = `about-${lang}`;
-                    const target = document.getElementById(aboutId);
-                    if (target) {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                } else {
-                    // Try direct ID first
-                    let target = document.getElementById(targetId);
-                    if (target) {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                }
-            });
-        });
-
-        // Intersection Observer for section animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
+        // 2. Counter Animation
+        const counterElement = document.getElementById("counter");
+        const targetNumber = 81;
+        let hasCounted = false;
         const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
+            if (entries[0].isIntersecting && !hasCounted) {
+                hasCounted = true;
+                let current = 0;
+                const timer = setInterval(() => {
+                    current += 1;
+                    if (current >= targetNumber) { counterElement.textContent = targetNumber; clearInterval(timer); } 
+                    else { counterElement.textContent = current; }
+                }, 30);
+            }
+        }, { threshold: 0.5 });
+        observer.observe(counterElement);
 
-        document.querySelectorAll('.mission-card, .support-card, .community-card, .benefit-card, .blog-card, .stat-card, .tool-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(card);
+        // 3. Floating Menu
+        function toggleFloatingMenu() { document.getElementById("floatingMenu").classList.toggle("active"); }
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.floating-support')) document.getElementById("floatingMenu").classList.remove('active');
         });
 
-        // Glitch effect random intensifier
-        setInterval(() => {
-            const glitchElements = document.querySelectorAll('.glitch-name, .title-glitch');
-            glitchElements.forEach(el => {
-                if (Math.random() > 0.95) {
-                    el.style.animation = 'none';
-                    el.offsetHeight;
-                    el.style.animation = null;
-                }
+        // 4. Carousel Logic with Dynamic Titles
+        function initCarousel(wrapperId, autoScrollTime = 0) {
+            const wrapper = document.getElementById(wrapperId);
+            if (!wrapper) return;
+            
+            const track = wrapper.querySelector('.carousel-track');
+            const slides = wrapper.querySelectorAll('.carousel-slide');
+            const prevBtn = wrapper.querySelector('.prev');
+            const nextBtn = wrapper.querySelector('.next');
+            const dotsContainer = wrapper.querySelector('.carousel-dots');
+            const titleElement = wrapper.querySelector('.section-title');
+            
+            let currentIndex = 0;
+            let autoScrollInterval;
+
+            slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (i === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
             });
-        }, 500);
+            const dots = dotsContainer.querySelectorAll('.dot');
+
+            function updateCarousel() {
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+                
+                if (titleElement && slides[currentIndex].dataset.title) {
+                    titleElement.style.opacity = 0;
+                    setTimeout(() => {
+                        titleElement.textContent = slides[currentIndex].dataset.title;
+                        titleElement.style.opacity = 1;
+                    }, 300);
+                }
+            }
+
+            function goToSlide(index) {
+                currentIndex = index;
+                if (currentIndex < 0) currentIndex = slides.length - 1;
+                if (currentIndex >= slides.length) currentIndex = 0;
+                updateCarousel();
+                if (autoScrollTime > 0) resetAutoScroll();
+            }
+
+            function nextSlide() { goToSlide(currentIndex + 1); }
+            function prevSlide() { goToSlide(currentIndex - 1); }
+
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+
+            if (autoScrollTime > 0) {
+                function startAutoScroll() { autoScrollInterval = setInterval(nextSlide, autoScrollTime); }
+                function resetAutoScroll() { clearInterval(autoScrollInterval); startAutoScroll(); }
+                wrapper.addEventListener('mouseenter', () => clearInterval(autoScrollInterval));
+                wrapper.addEventListener('mouseleave', startAutoScroll);
+                startAutoScroll();
+            }
+        }
+
+        // Initialize carousels
+        initCarousel('insta-carousel', 0); 
+        initCarousel('content-carousel', 0); // Merged section - manual
+        initCarousel('edit-carousel', 5000); // Only edits has auto-scroll
+
     </script>
+    <style>@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }</style>
 </body>
 </html>
-
