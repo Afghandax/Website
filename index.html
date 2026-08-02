@@ -55,7 +55,13 @@
             display: flex; justify-content: space-between; align-items: center;
             background: transparent; z-index: 1000;
         }
-        .logo-container { display: flex; align-items: center; gap: 1rem; }
+        .logo-container { 
+            display: flex; 
+            align-items: center; 
+            gap: 1rem; 
+            cursor: pointer; /* Makes it clickable */
+        }
+        .logo-container:hover .logo-text { color: var(--accent-yellow); }
         .logo { width: 50px; height: 50px; object-fit: contain; }
         .logo-text { font-family: var(--font-main); font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
         .nav-links { display: flex; gap: 2rem; }
@@ -197,7 +203,8 @@
     <video class="site-bg-video" src="logo-bg.mp4" autoplay loop muted playsinline></video>
 
     <nav>
-        <div class="logo-container">
+        <!-- CLICKABLE LOGO - Scrolls to top -->
+        <div class="logo-container" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
             <img src="logo.png" alt="Afghandax Logo" class="logo">
             <div class="logo-text">Afghandax</div>
         </div>
@@ -211,7 +218,7 @@
     </nav>
 
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" id="top">
         <div class="hero-content">
             <h1 class="hero-name">Afghandax</h1>
             <div class="hero-animated-text">
@@ -247,7 +254,7 @@
                     </a>
                     <a href="https://www.instagram.com/reel/DV3uLhyjH5n/" target="_blank" class="card">
                         <img src="insta3.jpg" alt="Politics" class="card-img vertical">
-                        <div class="card-body"><h4 class="card-title">Future Predictions</h4><span class="card-link">Watch on Instagram ↗</span></div>
+                        <div class="card-body"><h4 class="card-title">Future Predictions</h4><span class="card-link">Watch on Instagram </span></div>
                     </a>
                 </div>
                 <!-- Slide 2: AFG -->
@@ -291,7 +298,7 @@
         <h2 class="section-title" id="content-title">Rap Gap</h2>
         
         <div class="carousel-wrapper" id="content-carousel">
-            <button class="carousel-btn prev">❮</button>
+            <button class="carousel-btn prev"></button>
             <button class="carousel-btn next">❯</button>
             
             <div class="carousel-track">
@@ -307,7 +314,7 @@
                     </a>
                     <a href="https://www.youtube.com/watch?v=qQTzg2ERRew" target="_blank" class="card">
                         <img src="int3.jpg" alt="Pendar" class="card-img">
-                        <div class="card-body"><h4 class="card-title">With Pendar</h4><span class="card-link">Watch on YouTube ↗</span></div>
+                        <div class="card-body"><h4 class="card-title">With Pendar</h4><span class="card-link">Watch on YouTube </span></div>
                     </a>
                 </div>
                 <!-- Slide 2: versatile.videos Shows -->
@@ -337,16 +344,16 @@
     <!-- YOUTUBE EDITS CAROUSEL -->
     <section id="edits">
         <p class="section-subtitle">03 — Edits & Music Videos</p>
-        <h2 class="section-title">Visual Storytelling</h2>
+        <h2 class="section-title" id="edits-title">Visual Storytelling</h2>
         
         <div class="carousel-wrapper" id="edit-carousel">
             <button class="carousel-btn prev">❮</button>
             <button class="carousel-btn next">❯</button>
             <div class="carousel-track">
                 <!-- Slide 1: First 4 edits -->
-                <div class="carousel-slide">
+                <div class="carousel-slide" data-title="Visual Storytelling">
                     <a href="https://www.youtube.com/watch?v=d1yKaedyw7E" target="_blank" class="card">
-                        <img src="edit1.jpg" alt="Edit" class="card-img"><div class="card-body"><h4 class="card-title">Music Video Edit 1</h4><span class="card-link">Watch ↗</span></div>
+                        <img src="edit1.jpg" alt="Edit" class="card-img"><div class="card-body"><h4 class="card-title">Music Video Edit 1</h4><span class="card-link">Watch </span></div>
                     </a>
                     <a href="https://www.youtube.com/watch?v=d1EPkZlCv8M" target="_blank" class="card">
                         <img src="edit2.jpg" alt="Edit" class="card-img"><div class="card-body"><h4 class="card-title">Music Video Edit 2</h4><span class="card-link">Watch ↗</span></div>
@@ -359,7 +366,7 @@
                     </a>
                 </div>
                 <!-- Slide 2: Last 3 edits -->
-                <div class="carousel-slide">
+                <div class="carousel-slide" data-title="Music Video Edits">
                     <a href="https://www.youtube.com/watch?v=Vk9zhcg3A_w" target="_blank" class="card">
                         <img src="edit5.jpg" alt="Edit" class="card-img"><div class="card-body"><h4 class="card-title">Music Video Edit 5</h4><span class="card-link">Watch ↗</span></div>
                     </a>
@@ -418,7 +425,7 @@
         <h2 class="section-title">Let's Talk.</h2>
         <p style="color: var(--text-muted); text-align: center;">Collabs, sponsorships, or just to say hi.</p>
         
-        <!-- UPDATED: Form now sends to afghandax@gmail.com -->
+        <!-- Form now sends to afghandax@gmail.com -->
         <form class="contact-form" action="https://formsubmit.co/afghandax@gmail.com" method="POST">
             <!-- Hidden settings for FormSubmit -->
             <input type="hidden" name="_subject" value="New Message from Afghandax Website!">
@@ -499,8 +506,8 @@
             if (!e.target.closest('.floating-support')) document.getElementById("floatingMenu").classList.remove('active');
         });
 
-        // 4. Carousel Logic with Dynamic Titles
-        function initCarousel(wrapperId, autoScrollTime = 0) {
+        // 4. Carousel Logic with Dynamic Titles - FIXED
+        function initCarousel(wrapperId, titleElementId, autoScrollTime = 0) {
             const wrapper = document.getElementById(wrapperId);
             if (!wrapper) return;
             
@@ -509,7 +516,7 @@
             const prevBtn = wrapper.querySelector('.prev');
             const nextBtn = wrapper.querySelector('.next');
             const dotsContainer = wrapper.querySelector('.carousel-dots');
-            const titleElement = wrapper.querySelector('.section-title');
+            const titleElement = document.getElementById(titleElementId); // Get title by ID
             
             let currentIndex = 0;
             let autoScrollInterval;
@@ -527,6 +534,7 @@
                 track.style.transform = `translateX(-${currentIndex * 100}%)`;
                 dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
                 
+                // Update title with fade effect
                 if (titleElement && slides[currentIndex].dataset.title) {
                     titleElement.style.opacity = 0;
                     setTimeout(() => {
@@ -559,10 +567,10 @@
             }
         }
 
-        // Initialize carousels
-        initCarousel('insta-carousel', 0); 
-        initCarousel('content-carousel', 0); // Merged section - manual
-        initCarousel('edit-carousel', 5000); // Only edits has auto-scroll
+        // Initialize carousels with their specific title IDs
+        initCarousel('insta-carousel', 'insta-title', 0); 
+        initCarousel('content-carousel', 'content-title', 0); 
+        initCarousel('edit-carousel', 'edits-title', 5000); 
 
     </script>
     <style>@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }</style>
