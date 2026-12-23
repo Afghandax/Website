@@ -1,8 +1,12 @@
 const icons={
+  external:'<path d="M5 19 19 5M6 5h13v13"/>',
+  Instagram:'<rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.6" stroke-width="2"/><circle cx="12" cy="12" r="4.5" stroke-width="2"/><circle cx="17.45" cy="6.65" r="1.25" fill="currentColor" stroke="none"/>',
+  YouTube:'<path fill="currentColor" fill-rule="evenodd" stroke="none" d="M23.35 6.7a3 3 0 0 0-2.1-2.1C19.42 4.1 12 4.1 12 4.1s-7.42 0-9.25.5A3 3 0 0 0 .65 6.7C.15 8.53.15 12 .15 12s0 3.47.5 5.3a3 3 0 0 0 2.1 2.1c1.83.5 9.25.5 9.25.5s7.42 0 9.25-.5a3 3 0 0 0 2.1-2.1c.5-1.83.5-5.3.5-5.3s0-3.47-.5-5.3ZM9.7 15.55v-7.1L16 12Z"/>',
+  Telegram:'<path stroke="none" fill="currentColor" d="M2.1 10.65 20.25 3.5c1.5-.59 2.1.1 1.8 1.68L19.2 19.3c-.24 1.32-.98 1.65-2.02.98l-6.1-4.43c-.8-.59-.73-1.05-.08-1.69l6.16-6.07c.57-.56.3-.89-.36-.45L8.7 13c-.78.53-1.36.55-2.18.3l-4.48-1.38c-.9-.28-.94-.9.06-1.27Z"/>',
+  TikTok:'<path fill="currentColor" stroke="none" d="M13.55 1.5h3.61c.16 2.96 1.92 4.93 5 5.18v3.74a9.12 9.12 0 0 1-5.01-1.57v7.06a6.83 6.83 0 1 1-6.83-6.83l.88.05v3.86a3.03 3.03 0 1 0 2.35 2.95Z"/>',
   down:'<path d="M12 3v18m-7-7 7 7 7-7"/>' ,
   heart:'<path d="M20.7 5.9a5.5 5.5 0 0 0-7.8 0L12 7l-.9-1.1a5.5 5.5 0 1 0-7.8 7.8L12 22l8.7-8.3a5.5 5.5 0 0 0 0-7.8Z"/>',
   globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/>',
-  pad:'<path d="M7 5h10q4 0 5 10c.6 5-2.6 5-4 3l-2.3-2.9H8.3L6 18c-1.4 2-4.6 2-4-3Q3 5 7 5Z"/><path d="M6 10.6h4m-2-2v4m8-1.2h.2M18 9.5h.2"/>',
   sound:'<path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/>',
   prev:'<path d="m15 6-6 6 6 6"/>',next:'<path d="m9 6 6 6-6 6"/>',
   play:'<path stroke="none" fill="currentColor" d="M7 4v16l13-8Z"/>',

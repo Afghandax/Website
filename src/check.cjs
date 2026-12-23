@@ -2,7 +2,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const assert = require('node:assert/strict')
 const root=path.join(__dirname,'..')
-const pages=['index','game','politics','documentary','about','support','privacy']
+const pages=['index','series','politics','about','support','privacy']
 const read = f=>fs.readFileSync(path.join(root,f),'utf8')
 const urls=new Set()
 for (const lang of ['','fa/']) {
@@ -26,22 +26,26 @@ for (const lang of ['','fa/']) {
       valid(fs.existsSync(path.join(root,target)),url)
       if(hash)valid(read(target).includes(`id="${hash}"`),url)
     }
-    if(page==='index'){
-      for(const scene of ['market','lane','gate']){
-        valid(ids.includes(scene)&&html.includes('aria-controls="'+scene+'"'),scene+' chapter')
-      }
-      valid(html.includes('href="#focus"')&&html.includes('href="#walk"'),'bypass and walk')
-      valid(html.includes('src="'+(lang?'../':'')+'assets/hero.webp" fetchpriority="high"'),'kite art priority')
+    valid(!/documentary|gofundme|game|taimani|fruit stand|bicycle bell|market\.webp|lane\.webp|gate\.webp|مستند|تایمنی|بازی|میوه‌فروشی|بایسکل/i.test(html),'retired material')
+    for(const social of ['Instagram','YouTube','Telegram','TikTok'])valid(html.includes('ch-'+social),'channel '+social)
+    valid(html.includes('href="#contact"')&&html.includes('mailto:afghandax@gmail.com'),'contact')
+    if(page==='index'||page==='series'){
+      valid(html.includes('assets/series.jpg')&&html.includes('class="tether"'),'series art')
+      valid(html.includes('M1081 56L1150 108 1091 106'),'bridle anchors')
     }
+    if(page==='index')valid(html.includes('href="#channels"')&&html.includes('href="series.html"'),'channels and series')
     if(lang)valid(html.includes('assets/naskh.woff2')&&html.includes('assets/dari.woff2'),'Dari fonts')
     if(page==='support'){
       valid(html.includes('https://buymeacoffee.com/afghandax'),'studio')
-      valid(html.includes('https://www.gofundme.com/f/afghandax-afghan-womens-education-doc'),'film')
     }
     if(page==='politics')valid((html.match(/instagram\.com\/reel/g)||[]).length===6,'reel count')
-    if(['game','index'].includes(page))valid(html.includes('preload="none"')&&!html.includes('autoplay'),'opt-in audio')
+    if(['series','index'].includes(page))valid(html.includes('preload="none"')&&!html.includes('autoplay'),'opt-in audio')
   }
 }
 for(const [,name] of read('site.css').matchAll(/url\(([^)]+)\)/g))assert(fs.existsSync(path.join(root,name)))
 assert.equal(read('CNAME').trim(),'afghandax.com')
-console.log('Verified 14 pages, links, language pairs, funding destinations, assets and privacy checks.')
+for(const lang of ['','fa/'])for(const [from,to] of [['game','series'],['documentary','index']]){
+  assert(read(lang+from+'.html').includes('0;url='+to+'.html'))
+  assert(!read('sitemap.xml').includes(from+'.html'))
+}
+console.log('Verified 12 pages and 4 redirects, Arabic and Latin text, links, series art, social and support paths.')
