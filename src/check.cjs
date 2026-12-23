@@ -20,11 +20,20 @@ for (const lang of ['','fa/']) {
     for(const [,url] of html.matchAll(/ (?:href|src)="([^"]+)"/g)){
       if(/^https:/.test(url)){urls.add(url); continue}
       if(url.startsWith('mailto:'))continue
-      const [to,hash]=url.split('#')
+      const [local,hash]=url.split('#')
+      const [to]=local.split('?')
       const target=to?path.normalize(path.join(lang,to)):file
       valid(fs.existsSync(path.join(root,target)),url)
       if(hash)valid(read(target).includes(`id="${hash}"`),url)
     }
+    if(page==='index'){
+      for(const scene of ['market','lane','gate']){
+        valid(ids.includes(scene)&&html.includes('aria-controls="'+scene+'"'),scene+' chapter')
+      }
+      valid(html.includes('href="#focus"')&&html.includes('href="#walk"'),'bypass and walk')
+      valid(html.includes('src="'+(lang?'../':'')+'assets/hero.webp" fetchpriority="high"'),'kite art priority')
+    }
+    if(lang)valid(html.includes('assets/naskh.woff2')&&html.includes('assets/dari.woff2'),'Dari fonts')
     if(page==='support'){
       valid(html.includes('https://buymeacoffee.com/afghandax'),'studio')
       valid(html.includes('https://www.gofundme.com/f/afghandax-afghan-womens-education-doc'),'film')

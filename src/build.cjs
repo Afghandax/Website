@@ -3,6 +3,7 @@ const path = require('node:path')
 const icon = require('./icons.cjs')
 const stories = require('./stories.cjs')
 const root = path.join(__dirname,'..')
+const versioned=file=>file+'?v='+require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex').slice(0,10)
 const domain = 'https://afghandax.com/'
 const filmFund = 'https://www.gofundme.com/f/afghandax-afghan-womens-education-doc'
 const general = 'https://buymeacoffee.com/afghandax'
@@ -35,7 +36,7 @@ function build(fa) {
     support:t('Support Afghandax directly or help fund the documentary on education for Afghan women and girls.','از افغان‌دکس حمایت کنید یا در ساخت مستند آموزش زنان و دختران افغانستان سهم بگیرید.'),
     privacy:t('How this website handles visits, external links and contact.','دربارۀ بازدید از این وب‌سایت، پیوندهای بیرونی و تماس با ما.')
   }
-  const sceneTitles=[gameName,t('The fruit stand','میوه‌فروشی'),t('Taimani, Kabul','تایمنی، کابل'),t('The gate home','دروازۀ خانه')]
+  const sceneTitles=[gameName,t('The fruit stand','میوه‌فروشی'),t('A bicycle bell','زنگ بایسکل'),t('The turquoise gate','دروازۀ فیروزه‌ای')]
   const sceneAlts=[
     t('Mina watches an Afghan kite over Kabul at sunset, her red backpack still on.','مینا با بکس سرخش هنگام غروب به کاغذپرانی در آسمان کابل نگاه می‌کند.'),
     t('Schoolgirls pass a fruit seller on their way home.','دختران مکتب در راه خانه از پیش میوه‌فروش می‌گذرند.'),
@@ -79,22 +80,43 @@ function build(fa) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${asset('mark.svg')}" type="image/svg+xml">
 <link rel="preload" href="${asset(fa?'dari.woff2':'display.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${prefix}site.css">
-<script defer src="${prefix}site.js"></script>
+${fa?'<link rel="preload" href="../assets/naskh.woff2" as="font" type="font/woff2" crossorigin>':''}
+<link rel="stylesheet" href="${prefix}${versioned("site.css")}">
+<script defer src="${prefix}${versioned("site.js")}"></script>
 </head>
-<body class="page-${key}">${header(key)}<main id="main">${content}</main>${footer}</body></html>`)
+<body class="page-${key}">${header(key)}<main id="main">${fa?content.replace(/(>[^<]+)(?=<)/g,run=>run.replace(/Buy Me a Coffee|GoFundMe|Make this monthly|GitHub Pages/g,s=>'<bdi dir="ltr">'+s+'</bdi>')):content}</main>${footer}</body></html>`)
   }
 
 const hero=`<section class="hero" aria-label="${gameName}">
-  <div class="stage">${sceneFiles.map((name,i)=>`<img class="scene ${i?'':'selected'} scene-${name}" alt="${sceneAlts[i]}" src="${asset(name+'.webp')}" ${i?'loading="lazy" fetchpriority="low" aria-hidden="true"':'fetchpriority="high"'}>`).join('')}</div>
+  <div class="stage"><img class="scene" alt="${sceneAlts[0]}" src="${asset('hero.webp')}" fetchpriority="high"></div>
   <div class="wrap hero-inner"><div class="hero-copy"><div class="eyebrow">${status}</div>
-  <h1>${t('A Sky Above<br>Kabul','آسمانی بر فراز<br>کابل')}</h1>
+  <h1>${t('A Sky Above<br>Kabul','آسمانی<br>بر فراز کابل')}</h1>
   <p>${tagline}</p>
   <div class="actions">${button('game.html',t('Explore the game','آشنایی با بازی'),'pad')}${audio()}</div></div></div>
-  <div class="wrap deck-position"><div class="deck" dir="ltr" role="group" aria-label="${t('Game concept art','طرح‌های مفهومی بازی')}">
-  <button data-step="-1" aria-label="${t('Previous artwork','تصویر قبلی')}">${icon('prev')}</button>
-  <div class="tracks">${sceneTitles.map((name,i)=>`<button data-index="${i}" aria-label="${name}" aria-pressed="${!i}"></button>`).join('')}</div>
-  <button data-step="1" aria-label="${t('Next artwork','تصویر بعدی')}">${icon('next')}</button></div><span class="sr" id="announcement" aria-live="polite"></span></div></section>`
+  <div class="wrap wayfinding"><a class="follow" href="#walk">${icon('down')}${t('Walk home with Mina','همراه مینا تا خانه')}</a>
+    <a class="bypass" href="#focus">${t('Politics & documentary','سیاست و مستند')}${icon('down')}</a></div></section>`
+  const walkText=[
+    t('Mina is twelve. On her way home from school in Taimani, Kabul, she’s already deciding what to draw tonight.','مینا دوازده سال دارد. در راه برگشت از مکتب، در کوچه‌های تایمنی کابل، به این فکر است که امشب چه رسامی کند.'),
+    t('The girls step aside to let a bicycle pass. A moment later, the whole lane is theirs again.','دخترها کنار می‌روند تا بایسکل بگذرد. لحظه‌ای بعد باز تمام کوچه از آن‌هاست.'),
+    t('Mina knows every scratch in the paint. On the other side of the gate, her brother Idris is reading.','مینا هر خراش رنگ دروازه را می‌شناسد. آن سوی دروازه، برادرش ادریس کتاب می‌خواند.')
+  ]
+  const number=i=>String(i).padStart(2,'0').replace(/\d/g,d=>fa?'۰۱۲۳۴۵۶۷۸۹'[d]:d)
+  const walk=`<section class="walk" id="walk" aria-label="${t('Mina’s walk home','راه خانۀ مینا')}">
+    <div class="theatre" hidden><div class="still-stack"></div>
+      <button class="enlarge" aria-label="${t('Enlarge artwork','بزرگ‌نمایی تصویر')}">${icon('expand')}</button>
+      <div class="reel" role="group" aria-label="${t('Choose a scene','انتخاب صحنه')}"><span>${t('Concept art','طرح مفهومی')}</span>
+      ${sceneTitles.slice(1).map((title,i)=>`<button type="button" aria-label="${title}" aria-controls="${sceneFiles[i+1]}" aria-pressed="${i===0}">${number(i+1)}</button>`).join('')}</div>
+    </div>
+    <div class="chapters"><div class="thread" aria-hidden="true"><i></i><svg viewBox="0 0 42 46" fill="none">
+      <path d="M21 2Q5 6 2 24L21 42 40 24Q37 6 21 2Z" fill="#121416" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M21 3Q36 7 39 24L21 41Z" fill="currentColor"/><path d="M2 24Q21 3 40 24" stroke="currentColor"/><path d="M21 14Q32 15 40 24" stroke="#121416"/></svg></div>
+    ${sceneFiles.slice(1).map((name,i)=>`<section class="beat" id="${name}">
+      <button class="artwork" aria-label="${t('Enlarge','بزرگ‌نمایی')} ${sceneTitles[i+1]}"><img loading="lazy" decoding="async" src="${asset(name+'.webp')}" alt="${sceneAlts[i+1]}">${icon('expand')}</button>
+      <div class="passage"><div class="eyebrow"><span><bdi dir="ltr">${number(i+1)} / ${number(3)}</bdi></span>${t('Taimani, Kabul','تایمنی، کابل')}</div>
+      <h2>${sceneTitles[i+1]}</h2><p>${walkText[i]}</p>
+      ${i===2?`<a class="continue" href="game.html#story">${t('Continue Mina’s story','ادامۀ قصۀ مینا')}${icon(fa?'prev':'next')}</a>`:''}</div></section>`).join('')}
+    </div></section>`
+  const galleryModal=`<dialog id="gallery-modal" aria-label="${t('Concept art','طرح‌های مفهومی')}"><button data-close aria-label="${t('Close','بستن')}">${icon('close')}</button><button class="fit" type="button" aria-pressed="false">${t('Fit image','تصویر کامل')}</button><div class="viewer" dir="ltr" tabindex="0" role="region" aria-label="${t('Artwork detail','جزئیات تصویر')}"><img alt=""></div><p></p></dialog>`
   const videoCard=([name,reel,en,dr,a,b])=>`<article data-group="${en}"><a class="story" href="https://www.instagram.com/reel/${reel}/" ${ext}>
   <div class="thumb ${name}"><img src="${asset(name+'.webp')}" alt="" loading="lazy"><span class="play-icon">${icon('play')}</span></div>
   <div class="meta">${t('Politics','سیاست')} <i></i> ${t(en,dr)}</div><h3>${t(a,b)}</h3><span class="story-action">${t('Watch on Instagram','تماشا در اینستاگرام')}</span></a></article>`
@@ -102,10 +124,10 @@ const hero=`<section class="hero" aria-label="${gameName}">
   const aiNote=`<small class="note">${t('Cover images are AI illustrations. The political videos present Afghandax’s commentary.','تصویرهای روی جلد با هوش مصنوعی ساخته شده‌اند. ویدیوهای سیاسی دیدگاه افغان‌دکس را بازتاب می‌دهند.')}</small>`
   const filters=arr=>`<div class="filters" role="group" aria-label="${t('Filter stories','انتخاب موضوع')}">${arr.map(([k,a,b],i)=>`<button data-filter="${k}" aria-pressed="${!i}">${t(a,b)}</button>`).join('')}</div>`
   const all=['All','All','همه']
-  const featured=`<section class="wrap features" data-list><div class="section-top"><h2>${t('In focus','در کانون توجه')}</h2>${filters([all,['Political','Politics','سیاست'],['Documentary','Documentary','مستند']])}</div>
+  const featured=`<section class="wrap features" id="focus" data-list><div class="section-top"><h2>${t('In focus','در کانون توجه')}</h2>${filters([all,['Political','Politics','سیاست'],['Documentary','Documentary','مستند']])}</div>
   ${aiNote}<div class="grid">${documentaryCard}${stories.slice(0,3).map(videoCard).join('')}</div>
   <div class="more">${button('politics.html',t('All political videos','همۀ ویدیوهای سیاسی'),'','ghost')}</div></section>`
-  page('index',hero+featured+supportStrip,mission)
+  page('index',hero+walk+featured+supportStrip+galleryModal,mission)
   const intro=(k,title,caption=desc[k])=>`<div class="intro"><div class="eyebrow">${labels[k]}</div><h1>${title}</h1><p>${caption}</p></div>`
   page('politics',`<section class="wrap listing" data-list>${intro('politics',t('Political perspectives','دیدگاه‌های سیاسی'))}
   <div class="section-top">${filters([all,['Afghanistan','Afghanistan','افغانستان'],['Iran','Iran','ایران']])}</div>
@@ -116,24 +138,28 @@ const hero=`<section class="hero" aria-label="${gameName}">
     t('Mina knows every scratch in the paint. Behind this gate, her brother Idris is reading.','مینا هر خراش رنگ این دروازه را می‌شناسد. آن سوی دروازه، برادرش ادریس کتاب می‌خواند.')
   ]
   const scenes=sceneFiles.slice(1).map((name,i)=>`<figure><button class="zoom" aria-label="${t('Enlarge','بزرگ‌نمایی')} ${sceneTitles[i+1]}"><img loading="lazy" src="${asset(name+'.webp')}" alt="${sceneAlts[i+1]}">${icon('expand')}</button><figcaption><h3>${sceneTitles[i+1]}</h3><p>${captions[i]}</p></figcaption></figure>`).join('')
-  const detail=(name,summary,actions,kind,alt)=>`<section class="detail ${kind}"><img src="${asset(kind+'.webp')}" alt="${alt}"><div class="wrap"><div class="hero-copy"><div class="eyebrow">${kind==='hero'?status:t('Documentary in development','مستند در حال ساخت')}</div><h1>${name}</h1><p>${summary}</p><div class="actions">${actions}</div></div></div></section>`
+  const detail=(name,summary,actions,kind,alt)=>`<section class="detail ${kind}"><img src="${asset(kind+'.webp')}" alt="${alt}"><div class="wrap"><div class="hero-copy"><div class="eyebrow">${kind==='hero'?status:t('Documentary in development','مستند در حال ساخت')}</div><h1>${fa&&kind==='hero'?'آسمانی<br>بر فراز کابل':name}</h1><p>${summary}</p><div class="actions">${actions}</div></div></div></section>`
   const article=(title,body)=>`<section class="prose"><h2>${title}</h2>${body.map(p=>`<p>${p}</p>`).join('')}</section>`
   const filmButton=button(filmFund,t('Support on GoFundMe','حمایت از طریق GoFundMe'),'heart')
   const filmAlt=t('Illustration of a woman carrying the Afghan flag against a red backdrop.','تصویر زنی با پرچم افغانستان در پس‌زمینۀ سرخ.')
   const gameBody=article(t('Mina’s sketchbook','کتابچۀ رسامی مینا'),[
     t('Mina is twelve. She lives in Taimani, Kabul, and wants to be an artist. Her schoolbag holds a sketchbook full of the things she sees on the way home.','مینا دوازده سال دارد، در تایمنی کابل زندگی می‌کند و آرزو دارد نقاش شود. در بکس مکتبش کتابچه‌ای دارد پُر از رسامی چیزهایی که در راه خانه می‌بیند.'),
+  ])
+  const afterGate=article(t('Playing as Mina','در نقش مینا'),[
     t('One afternoon, a rocket hits her home and injures her older brother, Idris. As her family puts the house back together, Mina faces another loss. Her schooling ends with sixth grade.','یک روز پس از چاشت، راکتی به خانۀ آن‌ها اصابت می‌کند و برادر بزرگش ادریس زخمی می‌شود. در حالی که خانواده خانه را دوباره آباد می‌کند، مینا با مشکل دیگری روبه‌رو می‌شود. پس از صنف ششم دیگر نمی‌تواند به مکتب برود.'),
     t('You play as Mina. Explore the house and its courtyards, visit neighbors and decide what to say when someone in the family needs help. The story unfolds one chapter at a time.','شما در نقش مینا بازی می‌کنید. خانه و حویلی‌ها را بگردید، به دیدن همسایه‌ها بروید و وقتی کسی از خانواده به کمک نیاز دارد، تصمیم بگیرید چه بگویید. قصه فصل به فصل پیش می‌رود.')
   ])
   page('game',detail(gameName,tagline,audio()+share(domain+dir+'game.html',gameName),'hero',sceneAlts[0])+`<div class="wrap content">${gameBody}
+  <a class="continue" href="#story">${t('How the game works','شیوۀ بازی')}${icon('down')}</a>
   <section class="gallery"><div class="eyebrow">${t('Concept art','طرح‌های مفهومی')}</div><h2>${t('The walk home','راه خانه')}</h2><div class="grid">${scenes}</div>
   <small class="note">${t('These AI-assisted illustrations explore the opening sequence. The game is still in development.','این تصویرها با کمک هوش مصنوعی برای طراحی بخش آغازین قصه ساخته شده‌اند. بازی هنوز در حال ساخت است.')}</small></section>
+  <div id="story">${afterGate}</div>
   ${article(t('Development journal','یادداشت‌های ساخت بازی'),[
     t('We started with the street. The color of a neighbor’s gate, the sound of a passing bicycle and the way a paper kite bows in the wind all help Mina recognize her way home.','از کوچه شروع کردیم. رنگ دروازۀ همسایه، صدای بایسکلی که می‌گذرد و خم شدن کاغذپران در باد، همه برای مینا نشانی‌های راه خانه‌اند.'),
     t('Inside, we’re building a two-story Kabul home for a side-view PC game. From the stairs you can see both floors. A sketchbook on one desk and an open textbook on another tell you which room belongs to whom.','در داخل، برای این بازی کمپیوتر خانه‌ای دوطبقه در کابل را از نمای پهلو می‌سازیم. از زینه‌ها هر دو طبقه دیده می‌شود. کتابچۀ رسامی روی یک میز و کتاب درسی باز روی میز دیگر نشان می‌دهند که هر اتاق از کیست.'),
     t('The 45-second music preview is from “Afternoon in Kabul”. We haven’t announced a release date or public demo.','نمونۀ ۴۵ ثانیه‌ای موسیقی از قطعۀ «پس از چاشت در کابل» است. هنوز تاریخ نشر بازی یا نسخۀ آزمایشی عمومی را اعلام نکرده‌ایم.')
   ])}<div class="actions">${button('support.html#studio',t('Support development','حمایت از ساخت بازی'),'heart')}${button(social.Instagram,t('Follow Afghandax','دنبال کردن افغان‌دکس'),'','ghost')}</div></div>
-  <dialog id="gallery-modal" aria-label="${t('Concept art','طرح‌های مفهومی')}"><button data-close aria-label="${t('Close','بستن')}">${icon('close')}</button><img src="${asset('market.webp')}" alt="" loading="lazy"><p></p></dialog>`,gameName)
+  ${galleryModal}`,gameName)
 const costs=t('The campaign covers camera equipment, editing, production, safe distribution and support for sources.','کمک‌ها برای وسایل فلم‌برداری، تدوین، تولید، پخش مصون و پشتیبانی از منابع فلم مصرف می‌شوند.')
   const filmCopy=article(t('When the school gates close','وقتی دروازه‌های مکتب بسته می‌شوند'),[
     t('How do you keep studying when you can no longer go to school? This film follows that question into Afghan homes and the informal classes where girls continue to learn.','وقتی دیگر اجازه نداری به مکتب بروی، چگونه به درس خواندن ادامه می‌دهی؟ این فلم به دنبال پاسخ این پرسش به خانه‌ها و صنف‌های غیررسمی می‌رود که دختران در آن‌ها به درس خواندن ادامه می‌دهند.'),
