@@ -87,14 +87,15 @@ ${fa?'<link rel="preload" href="../assets/naskh.woff2" as="font" type="font/woff
 <body class="page-${key}">${header(key)}<main id="main">${fa?content.replace(/(>[^<]+)(?=<)/g,run=>run.replace(/Buy Me a Coffee|GoFundMe|Make this monthly|GitHub Pages/g,s=>'<bdi dir="ltr">'+s+'</bdi>')):content}</main>${footer}</body></html>`)
   }
 
-const hero=`<section class="hero" aria-label="${gameName}">
-  <div class="stage"><img class="scene" alt="${sceneAlts[0]}" src="${asset('hero.webp')}" fetchpriority="high"></div>
-  <div class="wrap hero-inner"><div class="hero-copy"><div class="eyebrow">${status}</div>
+  const rooftop=(game=false)=>`<div class="opening"><section class="hero" aria-label="${gameName}">
+  <div class="stage"><img class="scene" alt="${sceneAlts[0]}" src="${asset('hero.webp')}" fetchpriority="high">${require('./sky.cjs')(asset)}</div>
+  <div class="wrap hero-inner"><div class="hero-copy"><div class="titles"><div class="eyebrow">${status}</div>
   <h1>${t('A Sky Above<br>Kabul','آسمانی<br>بر فراز کابل')}</h1>
-  <p>${tagline}</p>
-  <div class="actions">${button('game.html',t('Explore the game','آشنایی با بازی'),'pad')}${audio()}</div></div></div>
-  <div class="wrap wayfinding"><a class="follow" href="#walk">${icon('down')}${t('Walk home with Mina','همراه مینا تا خانه')}</a>
-    <a class="bypass" href="#focus">${t('Politics & documentary','سیاست و مستند')}${icon('down')}</a></div></section>`
+  <p>${tagline}</p></div>
+  <div class="location"><span class="eyebrow">${t('After school','پس از مکتب')}</span><strong>${t('Taimani, Kabul','تایمنی، کابل')}</strong></div>
+  <div class="actions">${game?audio()+share(domain+dir+'game.html',gameName):button('game.html',t('Explore the game','آشنایی با بازی'),'pad')+audio()}</div></div></div>
+  ${game?`<div class="wrap wayfinding"><a class="follow" href="#sketchbook">${icon('down')}${t('Mina’s sketchbook','کتابچۀ رسامی مینا')}</a></div>`:`<div class="wrap wayfinding"><a class="follow" href="#walk">${icon('down')}${t('Walk home with Mina','همراه مینا تا خانه')}</a>
+    <a class="bypass" href="#focus">${t('Politics & documentary','سیاست و مستند')}${icon('down')}</a></div>`}</section></div>`
   const walkText=[
     t('Mina is twelve. On her way home from school in Taimani, Kabul, she’s already deciding what to draw tonight.','مینا دوازده سال دارد. در راه برگشت از مکتب، در کوچه‌های تایمنی کابل، به این فکر است که امشب چه رسامی کند.'),
     t('The girls step aside to let a bicycle pass. A moment later, the whole lane is theirs again.','دخترها کنار می‌روند تا بایسکل بگذرد. لحظه‌ای بعد باز تمام کوچه از آن‌هاست.'),
@@ -127,7 +128,8 @@ const hero=`<section class="hero" aria-label="${gameName}">
   const featured=`<section class="wrap features" id="focus" data-list><div class="section-top"><h2>${t('In focus','در کانون توجه')}</h2>${filters([all,['Political','Politics','سیاست'],['Documentary','Documentary','مستند']])}</div>
   ${aiNote}<div class="grid">${documentaryCard}${stories.slice(0,3).map(videoCard).join('')}</div>
   <div class="more">${button('politics.html',t('All political videos','همۀ ویدیوهای سیاسی'),'','ghost')}</div></section>`
-  page('index',hero+walk+featured+supportStrip+galleryModal,mission)
+  const night=`<div class="night" aria-hidden="true"><img src="${asset('night.webp')}" loading="lazy" decoding="async" alt=""><div></div></div>`
+  page('index',rooftop()+walk+featured+supportStrip.replace('<div class="wrap">',night+'<div class="wrap">')+galleryModal,mission)
   const intro=(k,title,caption=desc[k])=>`<div class="intro"><div class="eyebrow">${labels[k]}</div><h1>${title}</h1><p>${caption}</p></div>`
   page('politics',`<section class="wrap listing" data-list>${intro('politics',t('Political perspectives','دیدگاه‌های سیاسی'))}
   <div class="section-top">${filters([all,['Afghanistan','Afghanistan','افغانستان'],['Iran','Iran','ایران']])}</div>
@@ -149,7 +151,7 @@ const hero=`<section class="hero" aria-label="${gameName}">
     t('One afternoon, a rocket hits her home and injures her older brother, Idris. As her family puts the house back together, Mina faces another loss. Her schooling ends with sixth grade.','یک روز پس از چاشت، راکتی به خانۀ آن‌ها اصابت می‌کند و برادر بزرگش ادریس زخمی می‌شود. در حالی که خانواده خانه را دوباره آباد می‌کند، مینا با مشکل دیگری روبه‌رو می‌شود. پس از صنف ششم دیگر نمی‌تواند به مکتب برود.'),
     t('You play as Mina. Explore the house and its courtyards, visit neighbors and decide what to say when someone in the family needs help. The story unfolds one chapter at a time.','شما در نقش مینا بازی می‌کنید. خانه و حویلی‌ها را بگردید، به دیدن همسایه‌ها بروید و وقتی کسی از خانواده به کمک نیاز دارد، تصمیم بگیرید چه بگویید. قصه فصل به فصل پیش می‌رود.')
   ])
-  page('game',detail(gameName,tagline,audio()+share(domain+dir+'game.html',gameName),'hero',sceneAlts[0])+`<div class="wrap content">${gameBody}
+  page('game',rooftop(true)+`<div class="wrap content" id="sketchbook">${gameBody}
   <a class="continue" href="#story">${t('How the game works','شیوۀ بازی')}${icon('down')}</a>
   <section class="gallery"><div class="eyebrow">${t('Concept art','طرح‌های مفهومی')}</div><h2>${t('The walk home','راه خانه')}</h2><div class="grid">${scenes}</div>
   <small class="note">${t('These AI-assisted illustrations explore the opening sequence. The game is still in development.','این تصویرها با کمک هوش مصنوعی برای طراحی بخش آغازین قصه ساخته شده‌اند. بازی هنوز در حال ساخت است.')}</small></section>

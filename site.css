@@ -469,3 +469,93 @@ body:has(dialog[open]){overflow:hidden}
   [dir=rtl] .wayfinding{font-size:.81rem}
   [dir=rtl] .hero h1,[dir=rtl] .intro h1{font-size:2.68rem}
 }
+
+/* The camera looks through a fixed aperture. Each plane shares one crop. */
+.world,.location{display:none}
+.hero-copy .titles p{font-size:clamp(1.05rem,1.44vw,1.45rem);line-height:1.5;color:#eeeae6;text-wrap:balance}
+[dir=rtl] .titles p{font-size:clamp(1.18rem,1.56vw,1.55rem);line-height:1.8}
+@media(max-width:740px){.hero-copy .titles p{font-size:1.05rem}[dir=rtl] .titles p{font-size:1.14rem}}
+@media(max-width:490px){[dir=ltr] .hero-copy .titles p{font-size:1rem}}
+@media (prefers-reduced-motion:no-preference) {
+  .opening{--hold:clamp(240px,49svh,570px);--crop:70%;position:relative}
+  .stage{container-type:size}
+  .depth .scene{opacity:0}
+  .depth .world{position:absolute;display:block;width:max(100cqw,234.432235cqh);aspect-ratio:1920/819;top:0;left:var(--crop);transform:translateX(calc(-1 * var(--crop)));pointer-events:none}
+  .world>*{position:absolute;display:block;inset:0;width:100%;height:100%;max-width:none}
+  .world .horizon{transform-origin:64% 38%}
+  .world .city{transform-origin:63% 62%;mask-image:linear-gradient(transparent 46%,#000 56%)}
+  .world .haze{background:radial-gradient(ellipse 20% 27% at 64% 38%,#fff5bccc 0%,#ffb94644 32%,transparent 100%);opacity:0}
+  .world .wall{background:url(assets/kabul.webp) center/100% 100%;clip-path:polygon(0 97%,31.8% 94.4%,32.2% 89.2%,34.8% 88%,54.6% 87.35%,55% 88.6%,62.2% 88.6%,63% 87.6%,100% 86.7%,100% 100%,0 100%);transform-origin:60% 100%}
+  .world .sail{left:52.083333%;width:9.375%;height:23.199023%;transform-origin:90.55556% 93.68421%;overflow:visible}
+  .world .mina{left:58.854167%;width:29.166667%;transform-origin:35.714286% 44.566545%}
+  .dust{opacity:0}
+  .dust i{position:absolute;aspect-ratio:1;border-radius:50%;background:#ffe9aa;box-shadow:0 0 7px 2px #ffc55b80}
+  .dust i:nth-child(3n){opacity:.6}
+  .depth .stage:after{opacity:var(--shade,1)}
+  .depth .hero-copy{text-shadow:0 2px 17px #09090950}
+  .depth .hero-copy .btn{text-shadow:none}
+  .depth .follow .icon{animation:invite 2.4s ease-in-out infinite}
+  @keyframes invite{0%,100%{translate:0 -1px}50%{translate:0 5px}}
+  @media(max-width:1100px){.opening{--crop:66%}}
+  @media(min-height:610px){
+    .opening.depth:after{content:'';display:block;height:var(--hold)}
+    .opening.depth .hero{position:sticky;top:var(--bar)}
+  }
+  @media(min-width:741px){
+    .depth .hero-copy{position:relative}
+    .depth .titles{opacity:var(--credits,1);transform:translate3d(var(--slide,0px),var(--lift,0px),0)}
+    .depth .location{display:block;position:absolute;inset:auto 0 94px;opacity:var(--second,0);translate:0 var(--arrive,0px);pointer-events:none;color:var(--paper)}
+    .location strong{display:block;font:400 clamp(2.7rem,4.35vw,5.25rem)/1.07 var(--display);letter-spacing:-.03em;margin-top:12px}
+    [dir=rtl] .location strong{font:650 clamp(2.6rem,4.2vw,4.8rem)/1.45 var(--display);letter-spacing:0}
+    .opening .stage:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 62%,#0e1012 100%);opacity:var(--edge,0);z-index:1}
+    .depth .hero .actions{position:relative}
+    .depth .hero .listen{background:#0f121592}
+  }
+  @media(max-width:740px){
+    .opening{--crop:74%;--hold:clamp(155px,28svh,285px)}
+    .depth .hero-inner{translate:0 var(--lift,0px)}
+  }
+  @media(max-height:609px){.opening{--hold:0px}}
+  .pinned .still-stack img{transition:none;transform-origin:50% 46%;mask-size:260% 100%;mask-repeat:no-repeat}
+  .pinned .passage:focus-within{opacity:1!important}
+  .pinned .still-stack img:nth-child(2){object-position:54% 40%;transform-origin:54% 40%}
+  .pinned .still-stack img:nth-child(3){object-position:72% 33%;transform-origin:72% 40%}
+  .pinned .still-stack:after{background:linear-gradient(0deg,#06090cec,transparent 30%)}
+  .pinned .passage{transition:none}
+  @media(min-width:841px){
+    .walk.pinned{grid-template-columns:39% 61%;--still:min(78svh,42vw)}
+    .pinned .beat{min-height:clamp(490px,78svh,960px);padding-inline-end:64.5%}
+    .pinned .theatre{border-radius:0;mask-image:linear-gradient(to right,transparent,#000 6%)}
+    [dir=rtl] .pinned .theatre{mask-image:linear-gradient(to left,transparent,#000 6%)}
+    .pinned .reel{left:6%}
+    [dir=rtl] .pinned .reel{right:6%;left:auto}
+    .pinned .passage h2{font-size:clamp(2.4rem,3.8vw,5rem)}
+    .pinned .passage p{font-size:clamp(1rem,1.26vw,1.45rem)}
+    [dir=rtl] .pinned .passage p{font-size:clamp(1.125rem,1.47vw,1.32rem)}
+  }
+  @media(max-width:840px){.walk.pinned{--still:min(61vw,38svh)}}
+}
+
+.opening{overflow-x:clip}
+.page-game .opening .hero{min-height:clamp(620px,47vw,900px)}
+@media(max-width:740px){.page-game .opening .hero{min-height:0}}
+.page-index .join{position:relative;isolation:isolate;border:0;background:#07101e;overflow:clip}
+.night,.night img,.night>div,.night:after{position:absolute;inset:0;width:100%;height:100%}
+.night{z-index:-1;overflow:clip}
+.night img,.night>div{object-fit:cover;object-position:70% 29%;transform-origin:70% 0}
+.night>div{background:url(assets/night.webp) 70% 29%/cover;mask-image:linear-gradient(transparent 74%,black 93%);transform-origin:60% 100%}
+.night:after{content:'';background:linear-gradient(90deg,#030812df 0%,#0308128c 36%,transparent 73%),linear-gradient(0deg,#0e1012c4,transparent 30%)}
+.page-index .join .wrap{min-height:clamp(390px,35vw,690px);flex-direction:column;align-items:flex-start;justify-content:center;gap:26px;padding-block:70px}
+.page-index .join h2{max-width:16ch;font-size:clamp(2.85rem,4.35vw,5.5rem);text-wrap:balance}
+.page-index .join p{color:#e4e6eb;margin-top:18px;font-size:1.08rem}
+[dir=rtl] .night:after{background:linear-gradient(270deg,#030812de,#030812a1 34%,transparent 73%),linear-gradient(0deg,#0e1012ad,transparent 38%)}
+[dir=rtl] .page-index .join h2{font-size:clamp(2.6rem,4vw,4.8rem);max-width:15em}
+[dir=rtl] .page-index .join p{font-size:1.18rem;line-height:1.85}
+@media(max-width:740px){
+  .page-index .join .wrap{min-height:490px;padding-block:120px 55px;gap:23px}
+  .night:after,[dir=rtl] .night:after{background:linear-gradient(180deg,#0e101200,#08111e57 25%,#020711b8 50%,#090f19c2 78%,#0e1012)}
+  .night img,.night>div{object-position:92% center;background-position:92% center}
+  .page-index .join h2{font-size:clamp(2.45rem,9vw,3rem)}
+  [dir=rtl] .page-index .join h2{font-size:2.35rem}
+  .page-index .join p{font-size:1rem}
+}
